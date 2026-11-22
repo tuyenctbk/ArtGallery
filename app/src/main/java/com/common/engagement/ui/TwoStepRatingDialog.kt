@@ -2,6 +2,8 @@ package com.common.engagement.ui
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
+import com.example.R
 
 @Composable
 fun TwoStepRatingDialog(
@@ -15,14 +17,14 @@ fun TwoStepRatingDialog(
     if (step == 1) {
         AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text(text = "Enjoying $appName?") },
-            text = { Text(text = "Are you finding the app helpful so far?") },
+            title = { Text(text = stringResource(R.string.rating_dialog_title, appName)) },
+            text = { Text(text = stringResource(R.string.rating_dialog_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     step = 2
                     onLaunchStoreReview()
                 }) {
-                    Text("Yes, loving it! 👍")
+                    Text(stringResource(R.string.rating_dialog_positive))
                 }
             },
             dismissButton = {
@@ -30,7 +32,7 @@ fun TwoStepRatingDialog(
                     onRedirectInternalFeedback()
                     onDismiss()
                 }) {
-                    Text("Needs work 💬")
+                    Text(stringResource(R.string.rating_dialog_negative))
                 }
             }
         )

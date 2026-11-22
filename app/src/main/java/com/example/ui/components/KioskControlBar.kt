@@ -53,11 +53,13 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.SoundscapeType
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.DarkBorder
@@ -106,7 +108,6 @@ fun KioskControlBar(
             val isCompact = maxWidth < 740.dp
 
             if (isCompact) {
-                // Mobile / Compact Two-Row Glassmorphic Header Bar (Zero crowding or text truncation)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -117,7 +118,6 @@ fun KioskControlBar(
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                         .testTag("kiosk_control_bar")
                 ) {
-                    // Top Row: Brand Badge + Active Category Pill
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -135,7 +135,7 @@ fun KioskControlBar(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "MET",
+                                    text = stringResource(R.string.brand_badge_met),
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         fontWeight = FontWeight.Bold,
                                         fontFamily = FontFamily.Serif,
@@ -147,7 +147,7 @@ fun KioskControlBar(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "ARTGALLERY TV",
+                                    text = stringResource(R.string.brand_title_upper),
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 1.1.sp,
@@ -157,7 +157,7 @@ fun KioskControlBar(
                                     maxLines = 1
                                 )
                                 Text(
-                                    text = "Met Museum • CC0 4K",
+                                    text = stringResource(R.string.kiosk_brand_subtitle),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 10.sp),
                                     color = MutedSlate,
                                     maxLines = 1
@@ -180,7 +180,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Palette,
-                                contentDescription = "Departments & Movements",
+                                contentDescription = stringResource(R.string.control_departments),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -200,7 +200,6 @@ fun KioskControlBar(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // Bottom Row: Playback Controls + Slide Counter + Action Icons
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -214,7 +213,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Previous Artwork",
+                                    contentDescription = stringResource(R.string.control_prev),
                                     tint = WarmIvory,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -230,7 +229,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                    contentDescription = if (isPlaying) "Pause Slideshow" else "Play Slideshow",
+                                    contentDescription = stringResource(if (isPlaying) R.string.control_pause else R.string.control_play),
                                     tint = DarkObsidian,
                                     modifier = Modifier.size(22.dp)
                                 )
@@ -245,7 +244,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = "Next Artwork",
+                                    contentDescription = stringResource(R.string.control_next),
                                     tint = WarmIvory,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -281,7 +280,7 @@ fun KioskControlBar(
                                 ) {
                                     Icon(
                                         imageVector = if (currentSoundscape != SoundscapeType.MUTE) Icons.Default.GraphicEq else Icons.Default.MusicNote,
-                                        contentDescription = "Ambient Soundscapes",
+                                        contentDescription = stringResource(R.string.control_soundscapes),
                                         tint = if (currentSoundscape != SoundscapeType.MUTE) ChampagneGold else MutedSlate,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -304,7 +303,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Dock,
-                                    contentDescription = "Desk Stand Nightstand Mode",
+                                    contentDescription = stringResource(R.string.control_desk_stand),
                                     tint = if (isDeskStandMode) ChampagneGold else MutedSlate,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -317,7 +316,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Collections,
-                                    contentDescription = "Browse Gallery",
+                                    contentDescription = stringResource(R.string.control_browse),
                                     tint = WarmIvory,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -330,7 +329,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Settings,
-                                    contentDescription = "Settings",
+                                    contentDescription = stringResource(R.string.control_settings),
                                     tint = WarmIvory,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -339,7 +338,6 @@ fun KioskControlBar(
                     }
                 }
             } else {
-                // Wide Screen (Android TV / Tablet / Landscape) Single-Row Museum Kiosk Bar
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -352,7 +350,6 @@ fun KioskControlBar(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    // Left: Museum Brand Badge
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier
@@ -362,7 +359,7 @@ fun KioskControlBar(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "MET",
+                                text = stringResource(R.string.brand_badge_met),
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Serif,
@@ -373,7 +370,7 @@ fun KioskControlBar(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "ARTGALLERY TV",
+                                text = stringResource(R.string.brand_title_upper),
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 1.2.sp
@@ -381,14 +378,13 @@ fun KioskControlBar(
                                 color = WarmIvory
                             )
                             Text(
-                                text = "Met Museum • CC0 4K",
+                                text = stringResource(R.string.kiosk_brand_subtitle),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp),
                                 color = MutedSlate
                             )
                         }
                     }
 
-                    // Center: Slideshow Playback Controls
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         FocusableIconButton(
                             onClick = onPrev,
@@ -397,7 +393,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Previous Artwork",
+                                contentDescription = stringResource(R.string.control_prev),
                                 tint = WarmIvory,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -413,7 +409,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                contentDescription = if (isPlaying) "Pause Slideshow" else "Play Slideshow",
+                                contentDescription = stringResource(if (isPlaying) R.string.control_pause else R.string.control_play),
                                 tint = DarkObsidian,
                                 modifier = Modifier.size(26.dp)
                             )
@@ -428,7 +424,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Next Artwork",
+                                contentDescription = stringResource(R.string.control_next),
                                 tint = WarmIvory,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -443,7 +439,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Shuffle,
-                                contentDescription = "Shuffle Masterpiece",
+                                contentDescription = stringResource(R.string.control_shuffle),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -470,7 +466,6 @@ fun KioskControlBar(
                         }
                     }
 
-                    // Right: Gallery Filters, Soundscapes & Tools
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         var deptFocused by remember { mutableStateOf(false) }
                         TextButton(
@@ -488,7 +483,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Palette,
-                                contentDescription = "Departments & Movements",
+                                contentDescription = stringResource(R.string.control_departments),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -514,7 +509,7 @@ fun KioskControlBar(
                             ) {
                                 Icon(
                                     imageVector = if (currentSoundscape != SoundscapeType.MUTE) Icons.Default.GraphicEq else Icons.Default.MusicNote,
-                                    contentDescription = "Ambient Soundscapes",
+                                    contentDescription = stringResource(R.string.control_soundscapes),
                                     tint = if (currentSoundscape != SoundscapeType.MUTE) ChampagneGold else MutedSlate,
                                     modifier = Modifier.size(24.dp)
                                 )
@@ -537,7 +532,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Dock,
-                                contentDescription = "Desk Stand Nightstand Mode",
+                                contentDescription = stringResource(R.string.control_desk_stand),
                                 tint = if (isDeskStandMode) ChampagneGold else MutedSlate,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -550,7 +545,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Collections,
-                                contentDescription = "Browse Gallery",
+                                contentDescription = stringResource(R.string.control_browse),
                                 tint = WarmIvory,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -563,7 +558,7 @@ fun KioskControlBar(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Settings,
-                                contentDescription = "Settings",
+                                contentDescription = stringResource(R.string.control_settings),
                                 tint = WarmIvory,
                                 modifier = Modifier.size(24.dp)
                             )
@@ -629,12 +624,12 @@ private fun SoundscapeDropdownMenu(
                 text = {
                     Column {
                         Text(
-                            text = sound.displayName,
+                            text = stringResource(sound.displayNameRes),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = if (sound == currentSoundscape) ChampagneGold else WarmIvory
                         )
                         Text(
-                            text = sound.description,
+                            text = stringResource(sound.descriptionRes),
                             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp),
                             color = MutedSlate
                         )

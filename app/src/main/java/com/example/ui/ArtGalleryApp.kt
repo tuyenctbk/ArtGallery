@@ -5,6 +5,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -31,11 +33,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,18 +80,36 @@ fun ArtGalleryApp(
     val isDetailModalOpen by viewModel.isDetailModalOpen.collectAsState()
     val isCategorySelectionOpen by viewModel.isCategorySelectionOpen.collectAsState()
     val isPatronDialogOpen by viewModel.isPatronDialogOpen.collectAsState()
+    val isSplashVisible by viewModel.isSplashVisible.collectAsState()
+    val statusFeedback by viewModel.statusFeedback.collectAsState()
     val isPatron by viewModel.isPatron.collectAsState()
     val patronTier by viewModel.patronTier.collectAsState()
+    val slideCount by viewModel.slideCount.collectAsState()
+    val favoriteIds by viewModel.favoriteIds.collectAsState()
+    val hasDismissedMilestone by viewModel.hasDismissedMilestone.collectAsState()
     val isLoadingCategory by viewModel.isLoadingCategory.collectAsState()
     val activeCategory by viewModel.activeCategory.collectAsState()
     val categories by viewModel.categoriesFlow.collectAsState()
     val productDetailsList by viewModel.donationManager.productDetailsList.collectAsState()
     val departmentNames = remember(categories) { categories.map { it.title } }
 
-    var showSplash by remember { mutableStateOf(!isDreamService) }
+    // Initialize splash visibility once on app launch (skipped in DreamService)
+    LaunchedEffect(isDreamService) {
+        if (!isDreamService) {
+            viewModel.setSplashVisible(true)
+        }
+    }
+
+    val isMilestoneEligible = !isPatron && !hasDismissedMilestone && (slideCount >= 25 || favoriteIds.size >= 5)
 
     val currentArtwork = if (artworks.isNotEmpty() && currentIndex in artworks.indices) {
         artworks[currentIndex]
+    } else {
+        null
+    }
+
+    val nextArtwork = if (artworks.size > 1 && currentIndex in artworks.indices) {
+        artworks[(currentIndex + 1) % artworks.size]
     } else {
         null
     }
@@ -149,9 +168,11 @@ fun ArtGalleryApp(
             label = "ClockTopOffset"
         )
 
-        // Fullscreen 4K Artwork Canvas with multi-axis Ken Burns motion and rich empty state
+        // Fullscreen 4K Artwork Canvas with multi-axis Ken Burns motion, preloading & empty states
         ArtworkImageView(
             artwork = currentArtwork,
+            nextArtwork = nextArtwork,
+            isPlaying = isPlaying && !viewModel.isAnyModalOpen && !isSplashVisible,
             kenBurnsEffect = config.kenBurnsEffect,
             ambientBacklight = config.ambientBacklight,
             ambientGlowIntensity = config.ambientGlowIntensity,
@@ -186,7 +207,7 @@ fun ArtGalleryApp(
             isPlaying = isPlaying,
             currentIndex = currentIndex,
             totalCount = artworks.size,
-            isFavorite = currentArtwork?.let { viewModel.isFavorite(it.id) } ?: false,
+            isFavorite = currentArtwork?.let { favoriteIds.contains(it.id) } ?: false,
             currentDepartment = activeCategory.title,
             departments = departmentNames,
             currentSoundscape = config.soundscape,
@@ -206,7 +227,7 @@ fun ArtGalleryApp(
 
         // Loading Met Museum API Artworks Toast Banner
         AnimatedVisibility(
-            visible = isLoadingCategory,
+            visible = isLoadingCategory && currentArtwork != null,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -241,6 +262,36 @@ fun ArtGalleryApp(
             }
         }
 
+        // Ephemeral Action Feedback Pill (Play/Pause, Shuffle, Favorite, Audio)
+        AnimatedVisibility(
+            visible = statusFeedback != null && !isSplashVisible,
+            enter = fadeIn() + scaleIn(initialScale = 0.92f),
+            exit = fadeOut() + scaleOut(targetScale = 0.95f),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = if (isCompact) 142.dp else 100.dp)
+        ) {
+            statusFeedback?.let { feedback ->
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(SurfaceGlass)
+                        .border(1.dp, ChampagneGold.copy(alpha = 0.75f), RoundedCornerShape(22.dp))
+                        .padding(horizontal = 20.dp, vertical = 9.dp)
+                        .testTag("status_feedback_pill")
+                ) {
+                    Text(
+                        text = feedback.message,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = ChampagneGold
+                        )
+                    )
+                }
+            }
+        }
+
         // Top-Right Ambient Nightstand Clock Overlay
         if (config.showClock || config.deskStandMode) {
             AmbientClockOverlay(
@@ -251,12 +302,12 @@ fun ArtGalleryApp(
             )
         }
 
-        // Bottom-Left Museum Placard Tag (Auto-hides after 5s)
+        // Bottom-Left Museum Placard Tag (Auto-hides after timeout)
         if (currentArtwork != null) {
             MuseumPlacard(
                 artwork = currentArtwork,
                 isVisible = isPlacardVisible,
-                isFavorite = viewModel.isFavorite(currentArtwork.id),
+                isFavorite = favoriteIds.contains(currentArtwork.id),
                 onToggleFavorite = { viewModel.toggleFavorite(currentArtwork.id) },
                 onClickInfo = { viewModel.openDetailModal() },
                 modifier = Modifier
@@ -265,48 +316,32 @@ fun ArtGalleryApp(
             )
         }
 
-        // Department & Art Movement Selection Screen Dialog
-        if (isCategorySelectionOpen) {
-            CategorySelectionDialog(
-                categories = categories,
-                activeCategory = activeCategory,
-                onSelectCategory = { viewModel.selectCategory(it) },
-                onClose = { viewModel.closeCategorySelection() }
-            )
+        // Android TV Remote Shortcut Hint (Wide screens only when HUD is visible)
+        AnimatedVisibility(
+            visible = !isCompact && isPlacardVisible && !viewModel.isAnyModalOpen && !isMilestoneEligible && currentArtwork != null,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = 26.dp, end = 24.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(SurfaceGlass.copy(alpha = 0.78f))
+                    .border(1.dp, GoldLeafBorder.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                    .padding(horizontal = 14.dp, vertical = 7.dp)
+            ) {
+                Text(
+                    text = androidx.compose.ui.res.stringResource(com.example.R.string.tv_remote_hint),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                    color = MutedSlate
+                )
+            }
         }
 
-        // Settings Drawer
-        if (isSettingsOpen) {
-            SettingsDrawer(
-                config = config,
-                departments = departmentNames,
-                isPatron = isPatron,
-                patronTier = patronTier,
-                onBecomePatron = { viewModel.becomePatron(it) },
-                onOpenPatronDialog = { viewModel.openPatronDialog() },
-                onUpdateConfig = { viewModel.updateConfig(it) },
-                onClose = { viewModel.closeSettings() }
-            )
-        }
-
-        // Support & Patronage Dialog (Google Play Billing)
-        if (isPatronDialogOpen) {
-            val activity = androidx.activity.compose.LocalActivity.current
-            SupportPatronDialog(
-                isPatron = isPatron,
-                patronTier = patronTier,
-                productDetailsList = productDetailsList,
-                onLaunchBilling = { sku ->
-                    if (activity != null) {
-                        viewModel.donationManager.launchBillingFlow(activity, sku)
-                    }
-                },
-                onClose = { viewModel.closePatronDialog() }
-            )
-        }
-
-        // Rare Milestone Appreciation Pill (Only after 25+ slides or 5+ favorites, permanently dismissable)
-        if (viewModel.isMilestoneCelebrationEligible() && isPlacardVisible && !viewModel.isAnyModalOpen && !isCompact) {
+        // Rare Milestone Appreciation Pill (Reactive — only after 25+ slides or 5+ favorites, permanently dismissable)
+        if (isMilestoneEligible && isPlacardVisible && !viewModel.isAnyModalOpen && !isCompact) {
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
@@ -364,6 +399,44 @@ fun ArtGalleryApp(
             }
         }
 
+        // Department & Art Movement Selection Screen Dialog
+        if (isCategorySelectionOpen) {
+            CategorySelectionDialog(
+                categories = categories,
+                activeCategory = activeCategory,
+                onSelectCategory = { viewModel.selectCategory(it) },
+                onClose = { viewModel.closeCategorySelection() }
+            )
+        }
+
+        // Settings Drawer
+        if (isSettingsOpen) {
+            SettingsDrawer(
+                config = config,
+                isPatron = isPatron,
+                patronTier = patronTier,
+                onOpenPatronDialog = { viewModel.openPatronDialog() },
+                onUpdateConfig = { viewModel.updateConfig(it) },
+                onClose = { viewModel.closeSettings() }
+            )
+        }
+
+        // Support & Patronage Dialog (Google Play Billing)
+        if (isPatronDialogOpen) {
+            val activity = androidx.activity.compose.LocalActivity.current
+            SupportPatronDialog(
+                isPatron = isPatron,
+                patronTier = patronTier,
+                productDetailsList = productDetailsList,
+                onLaunchBilling = { sku ->
+                    if (activity != null) {
+                        viewModel.donationManager.launchBillingFlow(activity, sku)
+                    }
+                },
+                onClose = { viewModel.closePatronDialog() }
+            )
+        }
+
         // Gallery Grid Browser
         if (isBrowserOpen) {
             GalleryBrowserDialog(
@@ -386,18 +459,18 @@ fun ArtGalleryApp(
         if (isDetailModalOpen && currentArtwork != null) {
             ArtworkDetailsModal(
                 artwork = currentArtwork,
-                isFavorite = viewModel.isFavorite(currentArtwork.id),
+                isFavorite = favoriteIds.contains(currentArtwork.id),
                 onToggleFavorite = { viewModel.toggleFavorite(currentArtwork.id) },
                 onClose = { viewModel.closeDetailModal() }
             )
         }
 
         // Animated Entrance Splash Screen
-        if (showSplash) {
+        if (isSplashVisible) {
             ArtGallerySplashScreen(
-                visible = showSplash,
+                visible = isSplashVisible,
                 onDismiss = {
-                    showSplash = false
+                    viewModel.setSplashVisible(false)
                     viewModel.onUserActivity()
                 }
             )

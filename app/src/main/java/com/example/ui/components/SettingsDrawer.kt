@@ -29,7 +29,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
@@ -37,16 +36,23 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.R
 import com.example.data.model.SlideshowConfig
 import com.example.data.model.SoundscapeType
 import com.example.ui.theme.ChampagneGold
@@ -60,10 +66,8 @@ import com.example.ui.theme.WarmIvory
 @Composable
 fun SettingsDrawer(
     config: SlideshowConfig,
-    departments: List<String>,
     isPatron: Boolean = false,
     patronTier: String = "",
-    onBecomePatron: (String) -> Unit = {},
     onOpenPatronDialog: () -> Unit = {},
     onUpdateConfig: (SlideshowConfig) -> Unit,
     onClose: () -> Unit
@@ -87,7 +91,6 @@ fun SettingsDrawer(
                     .padding(24.dp)
                     .verticalScroll(rememberScrollState())
             ) {
-                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -95,7 +98,7 @@ fun SettingsDrawer(
                 ) {
                     Column {
                         Text(
-                            text = "FRAME & KIOSK SETTINGS",
+                            text = stringResource(R.string.settings_title),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Serif
@@ -103,7 +106,7 @@ fun SettingsDrawer(
                             color = ChampagneGold
                         )
                         Text(
-                            text = "Customize Android TV & Desk Stand Experience",
+                            text = stringResource(R.string.settings_subtitle),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -116,7 +119,7 @@ fun SettingsDrawer(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close Settings",
+                            contentDescription = stringResource(R.string.settings_close),
                             tint = WarmIvory,
                             modifier = Modifier.size(24.dp)
                         )
@@ -127,31 +130,30 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Slideshow Duration Interval
                 Text(
-                    text = "Slideshow Interval",
+                    text = stringResource(R.string.settings_interval_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = WarmIvory
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 val intervals = listOf(
-                    10 to "10 Seconds",
-                    15 to "15 Seconds",
-                    30 to "30 Seconds",
-                    60 to "1 Minute",
-                    180 to "3 Minutes",
-                    300 to "5 Minutes",
-                    600 to "10 Minutes"
+                    10 to R.string.settings_interval_10s,
+                    15 to R.string.settings_interval_15s,
+                    30 to R.string.settings_interval_30s,
+                    60 to R.string.settings_interval_1m,
+                    180 to R.string.settings_interval_3m,
+                    300 to R.string.settings_interval_5m,
+                    600 to R.string.settings_interval_10m
                 )
                 intervals.chunked(3).forEach { row ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        row.forEach { (sec, label) ->
+                        row.forEach { (sec, labelRes) ->
                             val isSelected = config.intervalSeconds == sec
                             BoxItemPill(
-                                text = label,
+                                text = stringResource(labelRes),
                                 isSelected = isSelected,
                                 onClick = { onUpdateConfig(config.copy(intervalSeconds = sec)) },
                                 modifier = Modifier.weight(1f)
@@ -165,9 +167,8 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Placard Tag Display Mode
                 Text(
-                    text = "Museum Placard Auto-Hide",
+                    text = stringResource(R.string.settings_autohide_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = WarmIvory
                 )
@@ -179,12 +180,12 @@ fun SettingsDrawer(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Auto-hide placard tag after 5 seconds",
+                            text = stringResource(R.string.settings_autohide_desc),
                             style = MaterialTheme.typography.bodyLarge,
                             color = WarmIvory
                         )
                         Text(
-                            text = "Touch or press any TV key to reveal info tag",
+                            text = stringResource(R.string.settings_autohide_sub),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -203,7 +204,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Ken Burns Motion
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -211,12 +211,12 @@ fun SettingsDrawer(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Ken Burns Slow Pan & Zoom",
+                            text = stringResource(R.string.settings_kenburns_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = WarmIvory
                         )
                         Text(
-                            text = "Smooth atmospheric slow zoom on high-res artworks",
+                            text = stringResource(R.string.settings_kenburns_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -235,7 +235,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Ornate Museum Passepartout Frame
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -243,12 +242,12 @@ fun SettingsDrawer(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Museum Passepartout Frame",
+                            text = stringResource(R.string.settings_frame_matte_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = WarmIvory
                         )
                         Text(
-                            text = "Surrounds canvas with gold-leaf frame & warm ivory mat",
+                            text = stringResource(R.string.settings_frame_matte_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -268,7 +267,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Shake Gesture to Shuffle Masterpiece (Mobile & Tablet)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -276,12 +274,12 @@ fun SettingsDrawer(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Shake to Shuffle Artwork",
+                            text = stringResource(R.string.settings_shake_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = WarmIvory
                         )
                         Text(
-                            text = "Gently shake phone or tablet to discover a random masterpiece",
+                            text = stringResource(R.string.settings_shake_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -301,7 +299,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Ambient Nightstand Clock
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -309,12 +306,12 @@ fun SettingsDrawer(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Desk Stand Clock Overlay",
+                            text = stringResource(R.string.settings_clock_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = WarmIvory
                         )
                         Text(
-                            text = "Displays elegant digital clock & date for nightstand dock",
+                            text = stringResource(R.string.settings_clock_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -333,7 +330,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Ambient Light Backlight (Philips Ambilight / Samsung Frame Glow)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -349,14 +345,14 @@ fun SettingsDrawer(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Ambient Canvas Backlight",
+                                text = stringResource(R.string.settings_backlight_title),
                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = WarmIvory
                             )
                         }
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Samples dominant artwork pigments and casts a soft room glow",
+                            text = stringResource(R.string.settings_backlight_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate
                         )
@@ -374,7 +370,7 @@ fun SettingsDrawer(
                 if (config.ambientBacklight) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Backlight Glow Intensity",
+                        text = stringResource(R.string.settings_glow_intensity),
                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                         color = ChampagneGold
                     )
@@ -384,14 +380,14 @@ fun SettingsDrawer(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         val intensities = listOf(
-                            0.35f to "Subtle (35%)",
-                            0.65f to "Balanced (65%)",
-                            1.00f to "Vivid (100%)"
+                            0.35f to R.string.settings_glow_subtle,
+                            0.65f to R.string.settings_glow_balanced,
+                            1.00f to R.string.settings_glow_vivid
                         )
-                        intensities.forEach { (intensityVal, label) ->
+                        intensities.forEach { (intensityVal, labelRes) ->
                             val isSelected = kotlin.math.abs(config.ambientGlowIntensity - intensityVal) < 0.1f
                             BoxItemPill(
-                                text = label,
+                                text = stringResource(labelRes),
                                 isSelected = isSelected,
                                 onClick = { onUpdateConfig(config.copy(ambientGlowIntensity = intensityVal)) },
                                 modifier = Modifier.weight(1f)
@@ -404,14 +400,13 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Ambient Soundscape Selector
                 Text(
-                    text = "Ambient Soundscapes",
+                    text = stringResource(R.string.settings_soundscapes_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = WarmIvory
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                SoundscapeType.values().forEach { sound ->
+                SoundscapeType.entries.forEach { sound ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -427,12 +422,12 @@ fun SettingsDrawer(
                         Spacer(modifier = Modifier.width(8.dp))
                         Column {
                             Text(
-                                text = sound.displayName,
+                                text = stringResource(sound.displayNameRes),
                                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
                                 color = if (config.soundscape == sound) ChampagneGold else WarmIvory
                             )
                             Text(
-                                text = sound.description,
+                                text = stringResource(sound.descriptionRes),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MutedSlate
                             )
@@ -444,7 +439,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Android TV Daydream Info Banner
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -456,14 +450,14 @@ fun SettingsDrawer(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Tv,
-                        contentDescription = "Android TV Daydream",
+                        contentDescription = stringResource(R.string.settings_daydream_title),
                         tint = ChampagneGold,
                         modifier = Modifier.width(32.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "Android TV Daydream Integration",
+                            text = stringResource(R.string.settings_daydream_title),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Serif
@@ -472,7 +466,7 @@ fun SettingsDrawer(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "To enable ArtGallery TV as your default system screensaver:\nGo to Android TV Settings → Device Preferences → Screen Saver → Select 'ArtGallery TV'.",
+                            text = stringResource(R.string.settings_daydream_desc),
                             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
                             color = WarmIvory
                         )
@@ -483,7 +477,6 @@ fun SettingsDrawer(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // STATIC SECTION: Museum Patronage & Support
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -500,13 +493,15 @@ fun SettingsDrawer(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = if (isPatron) Icons.Default.Star else Icons.Default.Favorite,
-                                contentDescription = "Patron",
+                                contentDescription = stringResource(R.string.settings_patron_title),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(22.dp)
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = if (isPatron) "ACTIVE MUSEUM PATRON" else "SUPPORT ARTGALLERY TV",
+                                text = stringResource(
+                                    if (isPatron) R.string.settings_patron_active_title else R.string.settings_patron_title
+                                ),
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Serif
@@ -525,11 +520,9 @@ fun SettingsDrawer(
 
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = if (isPatron) {
-                            "Thank you for being a generous supporter! Your patronage ensures ArtGallery TV stays 100% ad-free, offline-ready, and freely accessible."
-                        } else {
-                            "ArtGallery TV is an ad-free, privacy-first open museum kiosk. If you enjoy having masterworks on your wall and desk, consider becoming a patron."
-                        },
+                        text = stringResource(
+                            if (isPatron) R.string.settings_patron_active_desc else R.string.settings_patron_normal_desc
+                        ),
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                         color = WarmIvory,
                         lineHeight = 17.sp
@@ -560,7 +553,9 @@ fun SettingsDrawer(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (isPatron) "Patron Options" else "Become a Patron",
+                                text = stringResource(
+                                    if (isPatron) R.string.settings_patron_btn_options else R.string.settings_patron_btn_become
+                                ),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold)
                             )
                         }
@@ -578,14 +573,22 @@ private fun BoxItemPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var isFocused by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
+            .onFocusChanged { isFocused = it.isFocused }
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isSelected) ChampagneGold else SurfaceGlass)
+            .background(
+                when {
+                    isSelected -> ChampagneGold
+                    isFocused -> ChampagneGold.copy(alpha = 0.22f)
+                    else -> SurfaceGlass
+                }
+            )
             .border(
-                1.dp,
-                if (isSelected) ChampagneGold else DarkBorder,
-                RoundedCornerShape(8.dp)
+                width = if (isFocused) 2.dp else 1.dp,
+                color = if (isSelected || isFocused) ChampagneGold else DarkBorder,
+                shape = RoundedCornerShape(8.dp)
             )
             .clickable { onClick() }
             .padding(vertical = 10.dp, horizontal = 4.dp),
@@ -594,7 +597,7 @@ private fun BoxItemPill(
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.Medium,
                 fontSize = 12.sp
             ),
             color = if (isSelected) DarkObsidian else WarmIvory

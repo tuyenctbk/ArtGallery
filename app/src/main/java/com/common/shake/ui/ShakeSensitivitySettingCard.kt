@@ -1,17 +1,24 @@
 package com.common.shake.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.R
+import java.util.Locale
 import kotlin.math.roundToInt
 
-enum class SensitivityTier(val label: String, val description: String) {
-    HIGH("High", "Triggers with light wrist flick"),
-    STANDARD("Standard", "Deliberate hand shake"),
-    LOW("Low", "Vigorous shake (prevents false pocket triggers)")
+enum class SensitivityTier(
+    @StringRes val labelRes: Int,
+    @StringRes val descriptionRes: Int
+) {
+    HIGH(R.string.shake_tier_high, R.string.shake_tier_high_desc),
+    STANDARD(R.string.shake_tier_standard, R.string.shake_tier_standard_desc),
+    LOW(R.string.shake_tier_low, R.string.shake_tier_low_desc)
 }
 
 fun classifyGForce(g: Float): SensitivityTier = when {
@@ -35,7 +42,6 @@ fun ShakeSensitivitySettingCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            // Master Toggle
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -43,11 +49,11 @@ fun ShakeSensitivitySettingCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Shake Gesture",
+                        text = stringResource(R.string.shake_card_title),
                         style = MaterialTheme.typography.titleMedium
                     )
                     Text(
-                        text = "Shake device to trigger action",
+                        text = stringResource(R.string.shake_card_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -58,29 +64,27 @@ fun ShakeSensitivitySettingCard(
             if (isEnabled) {
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Value readout & classification
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Sensitivity: ${tier.label}",
+                        text = stringResource(R.string.shake_sensitivity_label, stringResource(tier.labelRes)),
                         style = MaterialTheme.typography.labelLarge
                     )
                     Text(
-                        text = "${String.format("%.1f", thresholdGForce)} g",
+                        text = String.format(Locale.getDefault(), "%.1f g", thresholdGForce),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
 
                 Text(
-                    text = tier.description,
+                    text = stringResource(tier.descriptionRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                // Continuous Slider (1.5g to 4.5g in 0.1g steps)
                 Slider(
                     value = thresholdGForce,
                     onValueChange = { onThresholdChanged((it * 10f).roundToInt() / 10f) },
@@ -89,18 +93,21 @@ fun ShakeSensitivitySettingCard(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // Quick Presets
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf("Gentle (1.8g)" to 1.8f, "Normal (2.5g)" to 2.5f, "Firm (3.5g)" to 3.5f).forEach { (label, value) ->
+                    listOf(
+                        R.string.shake_preset_gentle to 1.8f,
+                        R.string.shake_preset_normal to 2.5f,
+                        R.string.shake_preset_firm to 3.5f
+                    ).forEach { (labelRes, value) ->
                         OutlinedButton(
                             onClick = { onThresholdChanged(value) },
                             modifier = Modifier.weight(1f),
                             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                         ) {
-                            Text(text = label, style = MaterialTheme.typography.labelSmall)
+                            Text(text = stringResource(labelRes), style = MaterialTheme.typography.labelSmall)
                         }
                     }
                 }

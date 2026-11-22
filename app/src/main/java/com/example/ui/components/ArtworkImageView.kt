@@ -9,6 +9,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -65,6 +67,9 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import coil.request.ImageRequest
 import coil.request.SuccessResult
+import coil.size.Precision
+import com.example.R
+import com.example.data.MetMuseumRepository
 import com.example.data.model.Artwork
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.DarkObsidian
@@ -78,6 +83,8 @@ import kotlin.math.roundToInt
 @Composable
 fun ArtworkImageView(
     artwork: Artwork?,
+    nextArtwork: Artwork? = null,
+    isPlaying: Boolean = true,
     kenBurnsEffect: Boolean,
     ambientBacklight: Boolean = true,
     ambientGlowIntensity: Float = 0.75f,
@@ -93,24 +100,39 @@ fun ArtworkImageView(
         mutableStateOf(AmbientLightExtractor.getFallbackPalette(artwork))
     }
 
+    // Extract live dominant ambient pigments from the artwork thumbnail
     LaunchedEffect(artwork?.id) {
         if (artwork != null) {
             try {
                 val loader = Coil.imageLoader(context)
                 val request = ImageRequest.Builder(context)
                     .data(artwork.thumbnailUrl)
-                    .setHeader("User-Agent", "ArtGalleryTV/1.0 (Android; Museum Frame)")
+                    .setHeader("User-Agent", MetMuseumRepository.USER_AGENT)
+                    .size(256, 256)
                     .allowHardware(false)
                     .build()
                 val result = (loader.execute(request) as? SuccessResult)?.drawable
                 val bitmap = (result as? android.graphics.drawable.BitmapDrawable)?.bitmap
                 if (bitmap != null) {
-                    val palette = AmbientLightExtractor.extractFromBitmap(bitmap)
-                    currentPalette = palette
+                    currentPalette = AmbientLightExtractor.extractFromBitmap(bitmap)
                 }
             } catch (_: Exception) {
-                // Keep fallback palette
+                // Keep department fallback palette
             }
+        }
+    }
+
+    // Silently prefetch the next slide's high-res image so slideshow transitions are instant
+    LaunchedEffect(nextArtwork?.id) {
+        if (nextArtwork != null && nextArtwork.id != artwork?.id) {
+            val loader = Coil.imageLoader(context)
+            val prefetchReq = ImageRequest.Builder(context)
+                .data(nextArtwork.imageUrl)
+                .setHeader("User-Agent", MetMuseumRepository.USER_AGENT)
+                .size(2048, 2048)
+                .precision(Precision.INEXACT)
+                .build()
+            loader.enqueue(prefetchReq)
         }
     }
 
@@ -130,6 +152,7 @@ fun ArtworkImageView(
         label = "AmbientGlow"
     )
 
+    val animateKenBurns = kenBurnsEffect && isPlaying
     val transition = rememberInfiniteTransition(label = "KenBurnsTransition")
     val scale by transition.animateFloat(
         initialValue = 1.0f,
@@ -233,7 +256,9 @@ fun ArtworkImageView(
                     SubcomposeAsyncImage(
                         model = ImageRequest.Builder(LocalContext.current)
                             .data(currentArt.imageUrl)
-                            .setHeader("User-Agent", "ArtGalleryTV/1.0 (Android; Museum Frame)")
+                            .setHeader("User-Agent", MetMuseumRepository.USER_AGENT)
+                            .size(2048, 2048)
+                            .precision(Precision.INEXACT)
                             .crossfade(true)
                             .build(),
                         contentDescription = currentArt.title,
@@ -265,9 +290,9 @@ fun ArtworkImageView(
                                             Modifier.fillMaxSize()
                                         }
                                     )
-                                    .scale(if (kenBurnsEffect) scale else 1.0f)
+                                    .scale(if (animateKenBurns) scale else 1.0f)
                                     .offset {
-                                        if (kenBurnsEffect) {
+                                        if (animateKenBurns) {
                                             IntOffset(panOffsetX.roundToInt(), panOffsetY.roundToInt())
                                         } else {
                                             IntOffset.Zero
@@ -362,7 +387,7 @@ fun ArtworkImageView(
                         )
                         Spacer(modifier = Modifier.height(20.dp))
                         Text(
-                            text = "Curating Collection from The Met",
+                            text = stringResource(R.string.canvas_loading_title),
                             style = MaterialTheme.typography.headlineSmall.copy(
                                 fontFamily = FontFamily.Serif,
                                 fontWeight = FontWeight.Bold
@@ -372,7 +397,7 @@ fun ArtworkImageView(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Fetching live public-domain masterworks from The Metropolitan Museum of Art Open Access API...",
+                            text = stringResource(R.string.canvas_loading_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate,
                             textAlign = TextAlign.Center
@@ -388,7 +413,7 @@ fun ArtworkImageView(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FavoriteBorder,
-                                contentDescription = "Empty Private Gallery",
+                                contentDescription = stringResource(R.string.canvas_empty_favorites_title),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(36.dp)
                             )
@@ -397,7 +422,7 @@ fun ArtworkImageView(
                         Spacer(modifier = Modifier.height(18.dp))
 
                         Text(
-                            text = "Your Private Gallery is Empty",
+                            text = stringResource(R.string.canvas_empty_favorites_title),
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontFamily = FontFamily.Serif,
                                 fontWeight = FontWeight.Bold
@@ -409,7 +434,7 @@ fun ArtworkImageView(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Text(
-                            text = "Mark masterworks as favorite while browsing to curate your personal museum collection.",
+                            text = stringResource(R.string.canvas_empty_favorites_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate,
                             textAlign = TextAlign.Center
@@ -434,7 +459,7 @@ fun ArtworkImageView(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Explore Met Collection",
+                                text = stringResource(R.string.canvas_explore_met),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
                             )
                         }
@@ -449,7 +474,7 @@ fun ArtworkImageView(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Collections,
-                                contentDescription = "No Artworks Loaded",
+                                contentDescription = stringResource(R.string.canvas_empty_title),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(36.dp)
                             )
@@ -458,7 +483,7 @@ fun ArtworkImageView(
                         Spacer(modifier = Modifier.height(18.dp))
 
                         Text(
-                            text = "No Artworks Loaded",
+                            text = stringResource(R.string.canvas_empty_title),
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontFamily = FontFamily.Serif,
                                 fontWeight = FontWeight.Bold
@@ -470,7 +495,7 @@ fun ArtworkImageView(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Text(
-                            text = "Connect to the internet to load live public-domain artworks from The Metropolitan Museum of Art Open Access API.",
+                            text = stringResource(R.string.canvas_empty_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MutedSlate,
                             textAlign = TextAlign.Center
@@ -496,7 +521,7 @@ fun ArtworkImageView(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Retry Connection",
+                                    text = stringResource(R.string.canvas_retry_connection),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
                                 )
                             }
@@ -504,7 +529,7 @@ fun ArtworkImageView(
                             OutlinedButton(
                                 onClick = onExploreClick,
                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = WarmIvory),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, GoldLeafBorder),
+                                border = BorderStroke(1.dp, GoldLeafBorder),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.testTag("empty_explore_button")
                             ) {
@@ -516,7 +541,7 @@ fun ArtworkImageView(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Categories",
+                                    text = stringResource(R.string.canvas_categories_btn),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                                 )
                             }

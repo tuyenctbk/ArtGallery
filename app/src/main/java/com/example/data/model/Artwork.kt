@@ -1,6 +1,8 @@
 package com.example.data.model
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import com.example.R
 
 @Immutable
 data class Artwork(
@@ -23,13 +25,16 @@ data class Artwork(
     val description: String = ""
 )
 
-enum class SoundscapeType(val displayName: String, val description: String) {
-    MUTE("Mute", "Silent museum atmosphere"),
-    MUSEUM_HALL("Museum Gallery", "Quiet Echoes of a Grand Art Hall"),
-    RAIN_SKYLIGHT("Skylight Rain", "Gentle Raindrops on Glass Dome"),
-    GENTLE_PIANO("Gallery Piano", "Soft Ambient Classical Melodies"),
-    HEARTH_FIRE("Warm Hearth", "Cozy Crackling Museum Fireplace"),
-    OCEAN_BREEZE("Seaside Gallery", "Calm Waves & Soft Coastal Wind")
+enum class SoundscapeType(
+    @StringRes val displayNameRes: Int,
+    @StringRes val descriptionRes: Int
+) {
+    MUTE(R.string.sound_mute, R.string.sound_mute_desc),
+    MUSEUM_HALL(R.string.sound_museum_hall, R.string.sound_museum_hall_desc),
+    RAIN_SKYLIGHT(R.string.sound_rain, R.string.sound_rain_desc),
+    GENTLE_PIANO(R.string.sound_piano, R.string.sound_piano_desc),
+    HEARTH_FIRE(R.string.sound_hearth, R.string.sound_hearth_desc),
+    OCEAN_BREEZE(R.string.sound_ocean, R.string.sound_ocean_desc)
 }
 
 enum class CategoryType {
@@ -54,7 +59,7 @@ data class SlideshowConfig(
     val placardTimeoutSeconds: Int = 12,
     val showClock: Boolean = true,
     val soundscape: SoundscapeType = SoundscapeType.MUTE,
-    val departmentFilter: String = "All Masterpieces",
+    val departmentFilter: String = "",
     val activeCategory: MuseumCategory? = null,
     val favoritesOnly: Boolean = false,
     val kenBurnsEffect: Boolean = true,

@@ -1,12 +1,15 @@
 package com.example.data
 
 import android.content.Context
+import com.example.R
 import com.example.data.db.ArtGalleryDatabase
 import com.example.data.db.CachedArtworkEntity
 import com.example.data.db.FavoriteArtworkEntity
 import com.example.data.model.Artwork
 import com.example.data.model.CategoryType
 import com.example.data.model.MuseumCategory
+import com.example.data.model.SlideshowConfig
+import com.example.data.model.SoundscapeType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -27,12 +30,13 @@ class MetMuseumRepository(private val context: Context) {
 
     companion object {
         private const val MET_API_BASE = "https://collectionapi.metmuseum.org/public/collection/v1"
-        private const val USER_AGENT = "ArtGalleryTV/1.0 (Android; Open Access Client)"
+        const val USER_AGENT = "ArtGalleryTV/1.3 (Android; Metropolitan Museum Open Access Client)"
     }
 
     private val db = ArtGalleryDatabase.getInstance(context)
     private val favoriteDao = db.favoriteArtworkDao()
     private val prefs = context.getSharedPreferences("art_gallery_patron_prefs", Context.MODE_PRIVATE)
+    private val configPrefs = context.getSharedPreferences("art_gallery_config_prefs", Context.MODE_PRIVATE)
 
     private val _isPatron = MutableStateFlow(prefs.getBoolean("is_patron", false))
     val isPatron: StateFlow<Boolean> = _isPatron.asStateFlow()
@@ -67,17 +71,68 @@ class MetMuseumRepository(private val context: Context) {
         prefs.edit().putBoolean("dismissed_milestone", true).apply()
     }
 
+    fun loadSlideshowConfig(): SlideshowConfig {
+        val soundscapeName = configPrefs.getString("soundscape", SoundscapeType.MUTE.name)
+        val soundscape = SoundscapeType.entries.find { it.name == soundscapeName } ?: SoundscapeType.MUTE
+        val savedCatId = configPrefs.getString("active_category_id", "all") ?: "all"
+        val savedCategory = baseCategories.find { it.id == savedCatId } ?: baseCategories.first()
+        return SlideshowConfig(
+            intervalSeconds = configPrefs.getInt("interval_seconds", 15).coerceIn(10, 600),
+            autoHidePlacard = configPrefs.getBoolean("auto_hide_placard", true),
+            placardTimeoutSeconds = configPrefs.getInt("placard_timeout_seconds", 12),
+            showClock = configPrefs.getBoolean("show_clock", true),
+            soundscape = soundscape,
+            departmentFilter = configPrefs.getString("department_filter", savedCategory.title) ?: savedCategory.title,
+            activeCategory = savedCategory,
+            favoritesOnly = savedCatId == "favorites",
+            kenBurnsEffect = configPrefs.getBoolean("ken_burns_effect", true),
+            deskStandMode = configPrefs.getBoolean("desk_stand_mode", false),
+            showMuseumLogo = configPrefs.getBoolean("show_museum_logo", true),
+            ambientBacklight = configPrefs.getBoolean("ambient_backlight", true),
+            ambientGlowIntensity = configPrefs.getFloat("ambient_glow_intensity", 0.75f).coerceIn(0.2f, 1.0f),
+            museumFrameMatte = configPrefs.getBoolean("museum_frame_matte", true),
+            shakeToNext = configPrefs.getBoolean("shake_to_next", true),
+            shakeThresholdG = configPrefs.getFloat("shake_threshold_g", 2.3f)
+        )
+    }
+
+    fun saveSlideshowConfig(config: SlideshowConfig) {
+        configPrefs.edit()
+            .putInt("interval_seconds", config.intervalSeconds)
+            .putBoolean("auto_hide_placard", config.autoHidePlacard)
+            .putInt("placard_timeout_seconds", config.placardTimeoutSeconds)
+            .putBoolean("show_clock", config.showClock)
+            .putString("soundscape", config.soundscape.name)
+            .putString("department_filter", config.departmentFilter)
+            .putString("active_category_id", config.activeCategory?.id ?: "all")
+            .putBoolean("ken_burns_effect", config.kenBurnsEffect)
+            .putBoolean("desk_stand_mode", config.deskStandMode)
+            .putBoolean("show_museum_logo", config.showMuseumLogo)
+            .putBoolean("ambient_backlight", config.ambientBacklight)
+            .putFloat("ambient_glow_intensity", config.ambientGlowIntensity)
+            .putBoolean("museum_frame_matte", config.museumFrameMatte)
+            .putBoolean("shake_to_next", config.shakeToNext)
+            .putFloat("shake_threshold_g", config.shakeThresholdG)
+            .apply()
+    }
+
+    fun loadSavedCategoryId(): String {
+        return configPrefs.getString("active_category_id", "all") ?: "all"
+    }
+
     val favoriteIds: Flow<Set<Int>> = favoriteDao.getFavoriteIdsFlow().map { it.toSet() }
     val favoriteArtworksFlow: Flow<List<Artwork>> = favoriteDao.getAllFavorites().map { list ->
         list.map { it.toArtwork() }
     }
 
-    suspend fun toggleFavorite(artwork: Artwork) = withContext(Dispatchers.IO) {
+    suspend fun toggleFavorite(artwork: Artwork): Boolean = withContext(Dispatchers.IO) {
         val isFav = favoriteDao.isFavorite(artwork.id)
         if (isFav) {
             favoriteDao.deleteFavoriteById(artwork.id)
+            false
         } else {
             favoriteDao.insertFavorite(FavoriteArtworkEntity.fromArtwork(artwork))
+            true
         }
     }
 
@@ -85,80 +140,81 @@ class MetMuseumRepository(private val context: Context) {
         favoriteDao.isFavorite(artworkId)
     }
 
-    // Base navigation & movement search filters (thumbnails & departments populated live from the Met API)
+    // Base navigation & movement search filters (titles/descriptions localized; thumbnails & departments populated live from the Met API)
     val baseCategories: List<MuseumCategory> = listOf(
         MuseumCategory(
             id = "all",
-            title = "All Masterpieces",
+            title = context.getString(R.string.cat_all_title),
             categoryType = CategoryType.ALL,
             query = "painting",
             thumbnailUrl = "",
-            description = "Live highlights across all departments from The Met Open Access API"
+            description = context.getString(R.string.cat_all_desc)
         ),
         MuseumCategory(
             id = "favorites",
-            title = "Private Gallery",
+            title = context.getString(R.string.cat_favorites_title),
             categoryType = CategoryType.FAVORITES,
             thumbnailUrl = "",
-            description = "Your personal saved collection of favorite artworks stored locally"
+            description = context.getString(R.string.cat_favorites_desc)
         ),
         MuseumCategory(
             id = "mv_impressionism",
-            title = "Impressionism",
+            title = context.getString(R.string.cat_impressionism_title),
             categoryType = CategoryType.MOVEMENT,
             query = "Impressionism",
             thumbnailUrl = "",
-            description = "Live search for Impressionist works in The Met Open Access collection"
+            description = context.getString(R.string.cat_impressionism_desc)
         ),
         MuseumCategory(
             id = "mv_post_impressionism",
-            title = "Post-Impressionism",
+            title = context.getString(R.string.cat_post_impressionism_title),
             categoryType = CategoryType.MOVEMENT,
             query = "Post-Impressionism",
             thumbnailUrl = "",
-            description = "Live search for Post-Impressionist works in The Met Open Access collection"
+            description = context.getString(R.string.cat_post_impressionism_desc)
         ),
         MuseumCategory(
             id = "mv_renaissance",
-            title = "Renaissance",
+            title = context.getString(R.string.cat_renaissance_title),
             categoryType = CategoryType.MOVEMENT,
             query = "Renaissance",
             thumbnailUrl = "",
-            description = "Live search for Renaissance works in The Met Open Access collection"
+            description = context.getString(R.string.cat_renaissance_desc)
         ),
         MuseumCategory(
             id = "mv_dutch_golden_age",
-            title = "Dutch Golden Age",
+            title = context.getString(R.string.cat_dutch_title),
             categoryType = CategoryType.MOVEMENT,
             query = "Dutch Golden Age",
             thumbnailUrl = "",
-            description = "Live search for Dutch Golden Age works in The Met Open Access collection"
+            description = context.getString(R.string.cat_dutch_desc)
         ),
         MuseumCategory(
             id = "mv_baroque",
-            title = "Baroque",
+            title = context.getString(R.string.cat_baroque_title),
             categoryType = CategoryType.MOVEMENT,
             query = "Baroque",
             thumbnailUrl = "",
-            description = "Live search for Baroque works in The Met Open Access collection"
+            description = context.getString(R.string.cat_baroque_desc)
         ),
         MuseumCategory(
             id = "mv_ukiyo_e",
-            title = "Japanese Ukiyo-e",
+            title = context.getString(R.string.cat_ukiyoe_title),
             categoryType = CategoryType.MOVEMENT,
             query = "woodblock print",
             thumbnailUrl = "",
-            description = "Live search for woodblock prints in The Met Open Access collection"
+            description = context.getString(R.string.cat_ukiyoe_desc)
         )
     )
 
     suspend fun fetchDepartmentsFromMetApi(): List<MuseumCategory> = withContext(Dispatchers.IO) {
         val dynamicDepartments = mutableListOf<MuseumCategory>()
+        var conn: HttpURLConnection? = null
         try {
-            val conn = URL("$MET_API_BASE/departments").openConnection() as HttpURLConnection
+            conn = URL("$MET_API_BASE/departments").openConnection() as HttpURLConnection
             conn.setRequestProperty("User-Agent", USER_AGENT)
-            conn.connectTimeout = 5000
-            conn.readTimeout = 5000
+            conn.connectTimeout = 6000
+            conn.readTimeout = 6000
             if (conn.responseCode == 200) {
                 val json = conn.inputStream.bufferedReader().use { it.readText() }
                 val root = JSONObject(json)
@@ -177,7 +233,7 @@ class MetMuseumRepository(private val context: Context) {
                                     departmentId = deptId,
                                     query = displayName,
                                     thumbnailUrl = "",
-                                    description = "Official Metropolitan Museum of Art department (#$deptId)"
+                                    description = context.getString(R.string.cat_met_department_desc, deptId)
                                 )
                             )
                         }
@@ -186,6 +242,8 @@ class MetMuseumRepository(private val context: Context) {
             }
         } catch (_: Exception) {
             // Return base categories if offline
+        } finally {
+            conn?.disconnect()
         }
         baseCategories + dynamicDepartments
     }
@@ -227,20 +285,19 @@ class MetMuseumRepository(private val context: Context) {
             }
 
             var objectIds = fetchSearchObjectIds(primaryEndpoint)
-            if (objectIds.isEmpty() && category.departmentId != null) {
-                // Broaden search within the department if highlight query returned few results
+            if (objectIds.size < 6 && category.departmentId != null) {
                 val fallbackEndpoint = "$MET_API_BASE/search?departmentId=${category.departmentId}&hasImages=true&q=*"
-                objectIds = fetchSearchObjectIds(fallbackEndpoint)
+                objectIds = (objectIds + fetchSearchObjectIds(fallbackEndpoint)).distinct()
             }
 
             if (objectIds.isNotEmpty()) {
-                val selectedIds = objectIds.take(14)
+                val selectedIds = objectIds.take(20)
                 val details = coroutineScope {
                     selectedIds.map { id ->
                         async { fetchMetMuseumObjectDetails(id, favSet) }
                     }.awaitAll().filterNotNull()
                 }
-                fetchedList.addAll(details)
+                fetchedList.addAll(details.distinctBy { it.id })
             }
         } catch (_: Exception) {
             // Fall back to previously cached real API records if network is unavailable
@@ -256,17 +313,18 @@ class MetMuseumRepository(private val context: Context) {
     }
 
     private fun fetchSearchObjectIds(endpointUrl: String): List<Int> {
+        var conn: HttpURLConnection? = null
         return try {
-            val conn = URL(endpointUrl).openConnection() as HttpURLConnection
+            conn = URL(endpointUrl).openConnection() as HttpURLConnection
             conn.setRequestProperty("User-Agent", USER_AGENT)
-            conn.connectTimeout = 5000
-            conn.readTimeout = 5000
+            conn.connectTimeout = 6000
+            conn.readTimeout = 6000
             if (conn.responseCode == 200) {
                 val json = conn.inputStream.bufferedReader().use { it.readText() }
                 val obj = JSONObject(json)
                 val arr = obj.optJSONArray("objectIDs")
                 if (arr != null && arr.length() > 0) {
-                    (0 until minOf(24, arr.length())).map { arr.getInt(it) }
+                    (0 until minOf(32, arr.length())).map { arr.getInt(it) }
                 } else {
                     emptyList()
                 }
@@ -275,6 +333,8 @@ class MetMuseumRepository(private val context: Context) {
             }
         } catch (_: Exception) {
             emptyList()
+        } finally {
+            conn?.disconnect()
         }
     }
 
@@ -283,20 +343,22 @@ class MetMuseumRepository(private val context: Context) {
         favSetOverride: Set<Int>? = null
     ): Artwork? = withContext(Dispatchers.IO) {
         val favSet = favSetOverride ?: favoriteIds.first()
+        var conn: HttpURLConnection? = null
         try {
             val url = URL("$MET_API_BASE/objects/$objectId")
-            val conn = url.openConnection() as HttpURLConnection
+            conn = url.openConnection() as HttpURLConnection
             conn.setRequestProperty("User-Agent", USER_AGENT)
-            conn.connectTimeout = 5000
-            conn.readTimeout = 5000
+            conn.connectTimeout = 6000
+            conn.readTimeout = 6000
             if (conn.responseCode == 200) {
                 val json = conn.inputStream.bufferedReader().use { it.readText() }
                 val obj = JSONObject(json)
                 val primaryImageSmall = obj.optString("primaryImageSmall", "")
                 val primaryImage = obj.optString("primaryImage", "")
-                val displayUrl = primaryImageSmall.ifEmpty { primaryImage }
-                if (displayUrl.isNotEmpty()) {
-                    val title = obj.optString("title", "").ifBlank { "Untitled" }
+                val fullResUrl = primaryImage.ifEmpty { primaryImageSmall }
+                val thumbUrl = primaryImageSmall.ifEmpty { primaryImage }
+                if (fullResUrl.isNotEmpty()) {
+                    val title = obj.optString("title", "").ifBlank { context.getString(R.string.artwork_untitled) }
                     val artist = obj.optString("artistDisplayName", "")
                         .ifBlank { obj.optString("culture", "") }
                         .ifBlank { obj.optString("department", "") }
@@ -310,11 +372,11 @@ class MetMuseumRepository(private val context: Context) {
                     val dynamicSummary = buildList {
                         if (objectName.isNotBlank()) add(objectName)
                         if (classification.isNotBlank() && !classification.equals(objectName, ignoreCase = true)) {
-                            add("Classification: $classification")
+                            add(context.getString(R.string.meta_classification, classification))
                         }
-                        if (dynasty.isNotBlank()) add("Dynasty: $dynasty")
-                        if (reign.isNotBlank()) add("Reign: $reign")
-                        if (galleryNumber.isNotBlank()) add("On view at The Met in Gallery $galleryNumber")
+                        if (dynasty.isNotBlank()) add(context.getString(R.string.meta_dynasty, dynasty))
+                        if (reign.isNotBlank()) add(context.getString(R.string.meta_reign, reign))
+                        if (galleryNumber.isNotBlank()) add(context.getString(R.string.meta_on_view_gallery, galleryNumber))
                         if (repositoryName.isNotBlank()) add(repositoryName)
                     }.joinToString(" • ")
 
@@ -329,8 +391,8 @@ class MetMuseumRepository(private val context: Context) {
                         department = obj.optString("department", ""),
                         creditLine = obj.optString("creditLine", ""),
                         accessionNumber = obj.optString("accessionNumber", ""),
-                        imageUrl = displayUrl,
-                        thumbnailUrl = displayUrl,
+                        imageUrl = fullResUrl,
+                        thumbnailUrl = thumbUrl,
                         culture = obj.optString("culture", ""),
                         period = obj.optString("period", ""),
                         isHighlight = obj.optBoolean("isHighlight", false),
@@ -341,6 +403,8 @@ class MetMuseumRepository(private val context: Context) {
             }
         } catch (_: Exception) {
             // Ignore individual object fetch errors
+        } finally {
+            conn?.disconnect()
         }
         return@withContext null
     }

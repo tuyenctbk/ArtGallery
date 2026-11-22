@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
     private var sensorManager: SensorManager? = null
     private var accelerometer: Sensor? = null
     private val shakeDetector = UniversalShakeDetector {
-        if (!viewModel.isAnyModalOpen && viewModel.config.value.shakeToNext) {
+        if (!viewModel.isAnyModalOpen && !viewModel.isSplashVisible.value && viewModel.config.value.shakeToNext) {
             viewModel.shuffleArtwork()
         }
     }
@@ -67,6 +67,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        viewModel.resumeAudioForLifecycle()
+    }
+
     override fun onResume() {
         super.onResume()
         accelerometer?.let { sensor ->
@@ -79,8 +84,20 @@ class MainActivity : ComponentActivity() {
         sensorManager?.unregisterListener(shakeDetector)
     }
 
+    override fun onStop() {
+        super.onStop()
+        viewModel.pauseAudioForLifecycle()
+    }
+
     @Suppress("GestureBackNavigation")
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        // Any key dismisses the splash screen cleanly
+        if (viewModel.isSplashVisible.value) {
+            viewModel.setSplashVisible(false)
+            viewModel.onUserActivity()
+            return true
+        }
+
         if (keyCode != KeyEvent.KEYCODE_DPAD_UP) {
             viewModel.onUserActivity()
         }
@@ -122,7 +139,7 @@ class MainActivity : ComponentActivity() {
                 viewModel.prevArtwork()
                 true
             }
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_SPACE -> {
                 viewModel.togglePlayPause()
                 true
             }
@@ -132,6 +149,10 @@ class MainActivity : ComponentActivity() {
             }
             KeyEvent.KEYCODE_INFO, KeyEvent.KEYCODE_I -> {
                 viewModel.openDetailModal()
+                true
+            }
+            KeyEvent.KEYCODE_F, KeyEvent.KEYCODE_STAR -> {
+                viewModel.toggleFavoriteCurrent()
                 true
             }
             KeyEvent.KEYCODE_C -> {

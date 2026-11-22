@@ -1,31 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ArtGallery TV</string>
-    
-    <!-- Splash & Brand -->
+    <string name="brand_title_upper">ARTGALLERY TV</string>
+    <string name="brand_badge_met">MET</string>
     <string name="splash_museum_title">THE METROPOLITAN MUSEUM OF ART</string>
-    <string name="splash_tagline">Obras maestras 4K CC0 de dominio público • Salvapantallas ambiental</string>
-    <string name="splash_loading">Abriendo galería curada…</string>
+    <string name="splash_tagline">Obras 4K CC0 Open Access • Marco de Arte Ambiental</string>
+    <string name="splash_loading">Curando colección en vivo…</string>
+    <string name="splash_emblem_desc">Emblema de ArtGallery TV</string>
     <string name="kiosk_brand_subtitle">Met Museum • CC0 4K</string>
-
-    <!-- Navigation & Playback Controls -->
     <string name="control_prev">Obra anterior</string>
     <string name="control_next">Siguiente obra</string>
     <string name="control_play">Reproducir pase de diapositivas</string>
     <string name="control_pause">Pausar pase de diapositivas</string>
+    <string name="control_shuffle">Obra maestra aleatoria</string>
     <string name="control_browse">Explorar galería</string>
     <string name="control_settings">Ajustes</string>
     <string name="control_desk_stand">Modo soporte de escritorio</string>
     <string name="control_soundscapes">Paisajes sonoros ambientales</string>
     <string name="control_departments">Departamentos y movimientos</string>
-
-    <!-- Placard & Details -->
+    <string name="tv_remote_hint">◄ ► Explorar • OK Reproducir/Pausa • ▲ Info • ▼ Ajustes</string>
+    <string name="feedback_shuffled">Obra maestra aleatoria</string>
+    <string name="feedback_resumed">Presentación reanudada</string>
+    <string name="feedback_paused">Presentación en pausa</string>
+    <string name="feedback_fav_added">Guardado en Galería Privada</string>
+    <string name="feedback_fav_removed">Eliminado de Galería Privada</string>
+    <string name="feedback_audio">Audio: %1$s</string>
+    <string name="feedback_desk_stand_on">Reloj de escritorio activado</string>
+    <string name="feedback_desk_stand_off">Modo escritorio desactivado</string>
+    <string name="canvas_loading_title">Curando colección del Met</string>
+    <string name="canvas_loading_desc">Obteniendo obras de dominio público en vivo desde la API Open Access del Metropolitan Museum of Art…</string>
+    <string name="canvas_empty_favorites_title">Tu Galería Privada está vacía</string>
+    <string name="canvas_empty_favorites_desc">Marca obras maestras como favoritas al explorar para crear tu colección personal.</string>
+    <string name="canvas_explore_met">Explorar colección del Met</string>
+    <string name="canvas_empty_title">No se cargaron obras</string>
+    <string name="canvas_empty_desc">Conéctate a Internet para cargar obras de dominio público en vivo desde la API del Met.</string>
+    <string name="canvas_retry_connection">Reintentar conexión</string>
+    <string name="canvas_categories_btn">Categorías</string>
     <string name="placard_fav_add">Añadir a favoritos</string>
     <string name="placard_fav_remove">Eliminar de favoritos</string>
     <string name="placard_details">Detalles de la obra</string>
     <string name="met_accession">Registro Met: %1$s</string>
     <string name="loading_category">Cargando %1$s desde la API del Met Museum…</string>
-
-    <!-- Details Modal -->
+    <string name="artwork_untitled">Sin título</string>
+    <string name="meta_classification">Clasificación: %1$s</string>
+    <string name="meta_dynasty">Dinastía: %1$s</string>
+    <string name="meta_reign">Reinado: %1$s</string>
+    <string name="meta_on_view_gallery">En exhibición en el Met, Galería %1$s</string>
     <string name="details_title">REGISTRO CURATORIAL</string>
     <string name="details_close">Cerrar detalles</string>
     <string name="details_label_date">Fecha</string>
@@ -38,8 +58,6 @@
     <string name="details_curatorial_overview">Resumen curatorial</string>
     <string name="details_saved_private">Guardado en Galería Privada</string>
     <string name="details_add_private">Añadir a Galería Privada</string>
-
-    <!-- Category / Department Dialog -->
     <string name="category_dialog_title">DEPARTAMENTOS Y MOVIMIENTOS</string>
     <string name="category_dialog_subtitle">Filtrar obras usando colecciones del Met Museum</string>
     <string name="category_close">Cerrar pantalla de selección</string>
@@ -52,16 +70,32 @@
     <string name="category_badge_department">DEPARTAMENTO DEL MET</string>
     <string name="category_badge_favorites">GALERÍA PRIVADA</string>
     <string name="category_badge_collection">COLECCIÓN COMPLETA</string>
-
-    <!-- Gallery Catalog Browser -->
+    <string name="cat_all_title">Todas las Obras Maestras</string>
+    <string name="cat_all_desc">Obras destacadas en vivo de todos los departamentos de la API Open Access del Met</string>
+    <string name="cat_favorites_title">Galería Privada</string>
+    <string name="cat_favorites_desc">Tu colección personal de obras favoritas guardadas localmente</string>
+    <string name="cat_impressionism_title">Impresionismo</string>
+    <string name="cat_impressionism_desc">Búsqueda en vivo de obras impresionistas en la colección del Met</string>
+    <string name="cat_post_impressionism_title">Postimpresionismo</string>
+    <string name="cat_post_impressionism_desc">Búsqueda en vivo de obras postimpresionistas en la colección del Met</string>
+    <string name="cat_renaissance_title">Renacimiento</string>
+    <string name="cat_renaissance_desc">Búsqueda en vivo de obras renacentistas en la colección del Met</string>
+    <string name="cat_dutch_title">Edad de Oro Neerlandesa</string>
+    <string name="cat_dutch_desc">Búsqueda en vivo de obras de la Edad de Oro Neerlandesa en el Met</string>
+    <string name="cat_baroque_title">Barroco</string>
+    <string name="cat_baroque_desc">Búsqueda en vivo de obras barrocas en la colección del Met</string>
+    <string name="cat_ukiyoe_title">Ukiyo-e Japonés</string>
+    <string name="cat_ukiyoe_desc">Búsqueda en vivo de grabados en madera en la colección del Met</string>
+    <string name="cat_met_department_desc">Departamento oficial del Metropolitan Museum of Art (#%1$d)</string>
     <string name="browser_title">CATÁLOGO DEL METROPOLITAN MUSEUM</string>
     <string name="browser_subtitle">Explorar obras de dominio público CC0 (%1$d Obras)</string>
     <string name="browser_close">Cerrar explorador</string>
     <string name="browser_search_placeholder">Buscar título o artista…</string>
     <string name="browser_search_desc">Buscar</string>
+    <string name="browser_clear_search">Borrar búsqueda</string>
     <string name="browser_empty">No se encontraron obras para \"%1$s\"</string>
-
-    <!-- Settings Drawer -->
+    <string name="browser_empty_collection">Aún no hay obras en esta colección</string>
+    <string name="browser_favorite_desc">Favorito</string>
     <string name="settings_title">AJUSTES DE MARCO Y KIOSCO</string>
     <string name="settings_subtitle">Personalizar experiencia para Android TV y escritorio</string>
     <string name="settings_close">Cerrar ajustes</string>
@@ -73,30 +107,26 @@
     <string name="settings_interval_3m">3 minutos</string>
     <string name="settings_interval_5m">5 minutos</string>
     <string name="settings_interval_10m">10 minutos</string>
-
     <string name="settings_autohide_title">Ocultar placa informativa</string>
-    <string name="settings_autohide_desc">Ocultar placa automáticamente tras 5 segundos</string>
+    <string name="settings_autohide_desc">Ocultar automáticamente la placa después de 12 segundos</string>
     <string name="settings_autohide_sub">Toca o pulsa cualquier tecla del mando para mostrarla</string>
-
     <string name="settings_kenburns_title">Efecto Ken Burns (Zoom suave)</string>
     <string name="settings_kenburns_desc">Movimiento suave panorámico y zoom atmosférico en alta resolución</string>
-
+    <string name="settings_frame_matte_title">Marco de Museo con Paspartú</string>
+    <string name="settings_frame_matte_desc">Rodea el lienzo con marco de pan de oro y paspartú marfil cálido</string>
+    <string name="settings_shake_title">Agitar para cambiar de obra</string>
+    <string name="settings_shake_desc">Agita suavemente tu teléfono o tablet para descubrir una obra aleatoria</string>
     <string name="settings_clock_title">Reloj de soporte de escritorio</string>
     <string name="settings_clock_desc">Muestra un reloj digital refinado y fecha</string>
-
     <string name="settings_backlight_title">Retroiluminación ambiental</string>
     <string name="settings_backlight_desc">Muestra el resplandor de los pigmentos dominantes</string>
     <string name="settings_glow_intensity">Intensidad del resplandor</string>
     <string name="settings_glow_subtle">Sutil (35%)</string>
     <string name="settings_glow_balanced">Equilibrado (65%)</string>
     <string name="settings_glow_vivid">Vívido (100%)</string>
-
     <string name="settings_soundscapes_title">Paisajes sonoros ambientales</string>
-
     <string name="settings_daydream_title">Salvapantallas Android TV Daydream</string>
     <string name="settings_daydream_desc">Para activar ArtGallery TV como salvapantallas predeterminado:\nVaya a Ajustes de Android TV → Preferencias del dispositivo → Salvapantallas → Seleccione \'ArtGallery TV\'.</string>
-
-    <!-- Patronage & Donation Support -->
     <string name="patron_header_title">MECENAZGO DEL MUSEO</string>
     <string name="patron_header_subtitle">Apoye obras maestras CC0 sin anuncios</string>
     <string name="patron_close">Cerrar</string>
@@ -104,46 +134,45 @@
     <string name="patron_thank_you">¡Gracias por su generoso patrocinio! ArtGallery TV es 100% libre de anuncios gracias a amantes del arte como usted.</string>
     <string name="patron_value_statement">ArtGallery TV lleva obras maestras CC0 de dominio público directamente a su salón y escritorio sin anuncios, seguimiento ni ruido de algoritmos.</string>
     <string name="patron_google_play_tiers">Niveles de Google Play (Pago único)</string>
-    <string name="patron_tier_apprentice">Aprendiz de Galería</string>
-    <string name="patron_tier_supporter">Amigo del Arte</string>
-    <string name="patron_tier_connoisseur">Gran Conocedor</string>
-    <string name="patron_tier_benefactor">Benefactor del Museo</string>
     <string name="patron_btn_become">Ser mecenas con Google Play (%1$s)</string>
-    <string name="patron_success_toast">¡Mecenazgo confirmado! Gracias por apoyar las artes.</string>
-    <string name="patron_success_msg">¡Gracias! Ahora eres reconocido como Mecenas Activo (%1$s).</string>
-
-    <string name="patron_alt_channels">Otros canales de apoyo</string>
-    <string name="patron_paypal_show">PayPal y QR</string>
-    <string name="patron_paypal_hide">Ocultar PayPal</string>
-    <string name="patron_kofi_btn">Propina en Ko-fi</string>
-    <string name="patron_paypal_title">Transferencia directa por PayPal</string>
-    <string name="patron_paypal_scan_prompt">Escanee desde el móvil o use el enlace directo:</string>
-    <string name="patron_copy_link">Copiar enlace</string>
-    <string name="patron_open_web">Abrir web</string>
-    <string name="patron_toast_paypal_copied">¡Enlace de PayPal copiado al portapapeles!</string>
-    <string name="patron_toast_kofi_copied">Enlace copiado al portapapeles: %1$s</string>
-    <string name="patron_privacy_note">Garantía de privacidad: 100% capaz sin conexión y sin rastreo de datos.</string>
-
-    <!-- Milestone Banner -->
+    <string name="patron_btn_become_plain">Hazte mecenas con Google Play</string>
+    <string name="patron_billing_unavailable">Los niveles de Google Play Billing no están disponibles actualmente en este dispositivo. Inicia sesión en Google Play Store para ver las opciones.</string>
+    <string name="patron_privacy_note">Garantía de privacidad: cero rastreo de datos. Todo el arte CC0 proviene de la API Open Access del Metropolitan Museum of Art.</string>
     <string name="milestone_banner_text">¿Disfrutando del arte? Manténgalo sin anuncios</string>
     <string name="milestone_banner_support">Apoyar</string>
     <string name="milestone_banner_dismiss">Descartar</string>
-
-    <!-- Support Settings Card -->
     <string name="settings_patron_title">APOYAR ARTGALLERY TV</string>
     <string name="settings_patron_active_title">MECENAS ACTIVO DEL MUSEO</string>
     <string name="settings_patron_active_desc">¡Gracias por ser un mecenas generoso! Su contribución asegura que ArtGallery TV se mantenga 100% libre de anuncios y accesible.</string>
     <string name="settings_patron_normal_desc">ArtGallery TV es un marco de museo abierto, privado y sin anuncios. Si disfruta de las obras maestras, considere convertirse en mecenas.</string>
     <string name="settings_patron_btn_options">Opciones de mecenas</string>
     <string name="settings_patron_btn_become">Hacerse mecenas</string>
-
-    <!-- Soundscape Titles & Descriptions -->
-    <string name="sound_silence">Galería silenciosa</string>
-    <string name="sound_silence_desc">Contemplación visual pura</string>
-    <string name="sound_rain">Lluvia en claraboya</string>
-    <string name="sound_rain_desc">Suave llovizna sobre cúpula de cristal</string>
-    <string name="sound_waves">Brisa oceánica</string>
-    <string name="sound_waves_desc">Suaves olas costeras rítmicas</string>
-    <string name="sound_cafe">Jardín interior</string>
-    <string name="sound_cafe_desc">Sutil brisa de jardín al anochecer</string>
+    <string name="sound_mute">Silencio</string>
+    <string name="sound_mute_desc">Atmósfera silenciosa de museo</string>
+    <string name="sound_museum_hall">Sala de Museo</string>
+    <string name="sound_museum_hall_desc">Ecos suaves de una gran galería de arte</string>
+    <string name="sound_rain">Lluvia en Claraboya</string>
+    <string name="sound_rain_desc">Gotas suaves sobre la cúpula de cristal</string>
+    <string name="sound_piano">Piano de Galería</string>
+    <string name="sound_piano_desc">Suaves melodías clásicas ambientales</string>
+    <string name="sound_hearth">Hogar Cálido</string>
+    <string name="sound_hearth_desc">Crepitar acogedor de chimenea de museo</string>
+    <string name="sound_ocean">Galería Costera</string>
+    <string name="sound_ocean_desc">Olas tranquilas y suave brisa marina</string>
+    <string name="shake_card_title">Gesto de agitar</string>
+    <string name="shake_card_subtitle">Agita el dispositivo para activar la acción</string>
+    <string name="shake_sensitivity_label">Sensibilidad: %1$s</string>
+    <string name="shake_tier_high">Alta</string>
+    <string name="shake_tier_high_desc">Se activa con un giro suave de muñeca</string>
+    <string name="shake_tier_standard">Estándar</string>
+    <string name="shake_tier_standard_desc">Agitación intencionada</string>
+    <string name="shake_tier_low">Baja</string>
+    <string name="shake_tier_low_desc">Agitación firme (evita activaciones accidentales)</string>
+    <string name="shake_preset_gentle">Suave (1.8g)</string>
+    <string name="shake_preset_normal">Normal (2.5g)</string>
+    <string name="shake_preset_firm">Firme (3.5g)</string>
+    <string name="rating_dialog_title">¿Disfrutando de %1$s?</string>
+    <string name="rating_dialog_message">¿Te resulta útil la aplicación hasta ahora?</string>
+    <string name="rating_dialog_positive">¡Sí, me encanta!</string>
+    <string name="rating_dialog_negative">Puede mejorar</string>
 </resources>

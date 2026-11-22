@@ -3,6 +3,7 @@ package com.example.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.R
 import com.example.data.AudioSoundscapeManager
 import com.example.data.MetMuseumRepository
 import com.example.data.model.Artwork
@@ -19,6 +20,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
+data class StatusFeedback(
+    val message: String,
+    val id: Long = System.currentTimeMillis()
+)
+
 class ArtGalleryViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = MetMuseumRepository(application)
@@ -27,15 +33,20 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
         becomePatron(tier)
     }
 
+    private val initialConfig = repository.loadSlideshowConfig()
+    private val savedCategoryId = repository.loadSavedCategoryId()
+
     private val _categories = MutableStateFlow<List<MuseumCategory>>(repository.baseCategories)
     val categoriesFlow: StateFlow<List<MuseumCategory>> = _categories.asStateFlow()
     val museumCategories: List<MuseumCategory>
         get() = _categories.value
 
-    private val _activeCategory = MutableStateFlow(repository.baseCategories.first())
+    private val _activeCategory = MutableStateFlow(
+        initialConfig.activeCategory ?: repository.baseCategories.first()
+    )
     val activeCategory: StateFlow<MuseumCategory> = _activeCategory.asStateFlow()
 
-    private val _config = MutableStateFlow(SlideshowConfig(activeCategory = _activeCategory.value))
+    private val _config = MutableStateFlow(initialConfig)
     val config: StateFlow<SlideshowConfig> = _config.asStateFlow()
 
     private val _artworks = MutableStateFlow<List<Artwork>>(emptyList())
@@ -71,6 +82,12 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
     private val _isPatronDialogOpen = MutableStateFlow(false)
     val isPatronDialogOpen: StateFlow<Boolean> = _isPatronDialogOpen.asStateFlow()
 
+    private val _isSplashVisible = MutableStateFlow(false)
+    val isSplashVisible: StateFlow<Boolean> = _isSplashVisible.asStateFlow()
+
+    private val _statusFeedback = MutableStateFlow<StatusFeedback?>(null)
+    val statusFeedback: StateFlow<StatusFeedback?> = _statusFeedback.asStateFlow()
+
     val isPatron: StateFlow<Boolean> = repository.isPatron
     val patronTier: StateFlow<String> = repository.patronTier
     val slideCount: StateFlow<Int> = repository.slideCount
@@ -78,9 +95,6 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
 
     private val _isLoadingCategory = MutableStateFlow(true)
     val isLoadingCategory: StateFlow<Boolean> = _isLoadingCategory.asStateFlow()
-
-    private val _searchQuery = MutableStateFlow("")
-    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
     val isAnyModalOpen: Boolean
         get() = _isCategorySelectionOpen.value || _isSettingsOpen.value || _isBrowserOpen.value || _isDetailModalOpen.value || _isPatronDialogOpen.value
@@ -90,13 +104,27 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
 
     private var timerJob: Job? = null
     private var placardTimeoutJob: Job? = null
+    private var feedbackJob: Job? = null
 
     init {
-        // Fetch live Met Museum departments
+        // Restore soundscape if user had enabled one previously
+        if (initialConfig.soundscape != SoundscapeType.MUTE) {
+            soundscapeManager.playSoundscape(initialConfig.soundscape)
+        }
+
+        // Fetch live Met Museum departments and restore dynamic department if previously selected
         viewModelScope.launch {
             val allCats = repository.fetchDepartmentsFromMetApi()
             if (allCats.isNotEmpty()) {
                 _categories.value = allCats
+                val restoredDept = allCats.find { it.id == savedCategoryId }
+                if (restoredDept != null && restoredDept.id != _activeCategory.value.id) {
+                    _activeCategory.value = restoredDept
+                    _config.value = _config.value.copy(
+                        departmentFilter = restoredDept.title,
+                        activeCategory = restoredDept
+                    )
+                }
             }
         }
 
@@ -122,6 +150,27 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
         donationManager.startConnection()
     }
 
+    fun setSplashVisible(visible: Boolean) {
+        _isSplashVisible.value = visible
+    }
+
+    fun pauseAudioForLifecycle() {
+        soundscapeManager.pauseForLifecycle()
+    }
+
+    fun resumeAudioForLifecycle() {
+        soundscapeManager.resumeForLifecycle()
+    }
+
+    private fun emitFeedback(message: String) {
+        feedbackJob?.cancel()
+        _statusFeedback.value = StatusFeedback(message)
+        feedbackJob = viewModelScope.launch {
+            delay(1500L)
+            _statusFeedback.value = null
+        }
+    }
+
     private suspend fun loadCategoryArtworks(cat: MuseumCategory) {
         _isLoadingCategory.value = true
         val cachedList = repository.getCachedArtworksForCategory(cat)
@@ -140,8 +189,14 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
         if (cat.categoryType != CategoryType.FAVORITES) {
             val liveList = repository.fetchArtworksFromMetApi(cat)
             if (liveList.isNotEmpty()) {
-                _artworks.value = liveList
-                if (_currentIndex.value >= _artworks.value.size) {
+                val currentDisplayed = _artworks.value.getOrNull(_currentIndex.value)
+                if (currentDisplayed != null) {
+                    // Seamlessly merge new artworks without jarring jump away from currently displayed piece
+                    val merged = (listOf(currentDisplayed) + liveList + _artworks.value).distinctBy { it.id }
+                    _artworks.value = merged
+                    _currentIndex.value = merged.indexOfFirst { it.id == currentDisplayed.id }.coerceAtLeast(0)
+                } else {
+                    _artworks.value = liveList
                     _currentIndex.value = 0
                 }
                 updateCategoryThumbnails(cat, liveList)
@@ -182,7 +237,7 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
             val stepMs = 100L
             while (true) {
                 delay(stepMs)
-                if (_isPlaying.value && !isAnyModalOpen && _artworks.value.isNotEmpty()) {
+                if (_isPlaying.value && !isAnyModalOpen && !_isSplashVisible.value && _artworks.value.isNotEmpty()) {
                     val totalMs = _config.value.intervalSeconds.coerceAtLeast(3) * 1000L
                     elapsedMs += stepMs
                     _timerProgress.value = (elapsedMs.toFloat() / totalMs).coerceIn(0f, 1f)
@@ -229,11 +284,13 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
 
     fun selectCategory(category: MuseumCategory) {
         _activeCategory.value = category
-        _config.value = _config.value.copy(
+        val updatedConfig = _config.value.copy(
             departmentFilter = category.title,
             activeCategory = category,
             favoritesOnly = (category.id == "favorites")
         )
+        _config.value = updatedConfig
+        repository.saveSlideshowConfig(updatedConfig)
         _currentIndex.value = 0
         onUserActivity()
     }
@@ -268,6 +325,7 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
             repository.incrementSlideCount()
             resetSlideshowTimer()
             onUserActivity()
+            emitFeedback(getApplication<Application>().getString(R.string.feedback_shuffled))
         }
     }
 
@@ -280,8 +338,14 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun togglePlayPause() {
-        _isPlaying.value = !_isPlaying.value
+        val nowPlaying = !_isPlaying.value
+        _isPlaying.value = nowPlaying
         onUserActivity()
+        emitFeedback(
+            getApplication<Application>().getString(
+                if (nowPlaying) R.string.feedback_resumed else R.string.feedback_paused
+            )
+        )
     }
 
     fun togglePlacard() {
@@ -293,12 +357,22 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun toggleFavoriteCurrent() {
+        val current = _artworks.value.getOrNull(_currentIndex.value) ?: return
+        toggleFavorite(current.id)
+    }
+
     fun toggleFavorite(artworkId: Int) {
         viewModelScope.launch {
             val targetArtwork = _artworks.value.find { it.id == artworkId }
                 ?: repository.fetchMetMuseumObjectDetails(artworkId)
                 ?: return@launch
-            repository.toggleFavorite(targetArtwork)
+            val added = repository.toggleFavorite(targetArtwork)
+            emitFeedback(
+                getApplication<Application>().getString(
+                    if (added) R.string.feedback_fav_added else R.string.feedback_fav_removed
+                )
+            )
             if (_activeCategory.value.id == "favorites") {
                 val list = repository.getCachedArtworksForCategory(_activeCategory.value)
                 _artworks.value = list
@@ -317,8 +391,12 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
     fun updateConfig(newConfig: SlideshowConfig) {
         val oldSound = _config.value.soundscape
         _config.value = newConfig
+        repository.saveSlideshowConfig(newConfig)
         if (oldSound != newConfig.soundscape) {
             soundscapeManager.playSoundscape(newConfig.soundscape)
+            val app = getApplication<Application>()
+            val soundName = app.getString(newConfig.soundscape.displayNameRes)
+            emitFeedback(app.getString(R.string.feedback_audio, soundName))
         }
         resetSlideshowTimer()
         resetPlacardTimer()
@@ -332,10 +410,11 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
     fun toggleDeskStandMode() {
         val newMode = !_config.value.deskStandMode
         updateConfig(_config.value.copy(deskStandMode = newMode))
-    }
-
-    fun setSearchQuery(query: String) {
-        _searchQuery.value = query
+        emitFeedback(
+            getApplication<Application>().getString(
+                if (newMode) R.string.feedback_desk_stand_on else R.string.feedback_desk_stand_off
+            )
+        )
     }
 
     fun openCategorySelection() {
@@ -396,15 +475,12 @@ class ArtGalleryViewModel(application: Application) : AndroidViewModel(applicati
         repository.dismissMilestone()
     }
 
-    fun isMilestoneCelebrationEligible(): Boolean {
-        return !isPatron.value && !hasDismissedMilestone.value && (slideCount.value >= 25 || favoriteIds.value.size >= 5)
-    }
-
     override fun onCleared() {
         super.onCleared()
-        soundscapeManager.stop()
+        soundscapeManager.release()
         timerJob?.cancel()
         placardTimeoutJob?.cancel()
+        feedbackJob?.cancel()
         donationManager.destroy()
     }
 }

@@ -1,31 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ArtGallery TV</string>
-    
-    <!-- Splash & Brand -->
+    <string name="brand_title_upper">ARTGALLERY TV</string>
+    <string name="brand_badge_met">MET</string>
     <string name="splash_museum_title">THE METROPOLITAN MUSEUM OF ART</string>
-    <string name="splash_tagline">Masterkarya 4K CC0 Domain Publik • Penghemat Layar Ambien</string>
-    <string name="splash_loading">Membuka galeri kurasi…</string>
+    <string name="splash_tagline">Mahakarya 4K CC0 Akses Terbuka • Bingkai Seni Ambien</string>
+    <string name="splash_loading">Menyiapkan koleksi langsung…</string>
+    <string name="splash_emblem_desc">Lambang ArtGallery TV</string>
     <string name="kiosk_brand_subtitle">Museum Metropolitan • CC0 4K</string>
-
-    <!-- Navigation & Playback Controls -->
     <string name="control_prev">Karya Sebelumnya</string>
     <string name="control_next">Karya Berikutnya</string>
     <string name="control_play">Putar Tayangan Slide</string>
     <string name="control_pause">Jeda Tayangan Slide</string>
+    <string name="control_shuffle">Acak Mahakarya</string>
     <string name="control_browse">Jelajahi Galeri</string>
     <string name="control_settings">Pengaturan</string>
     <string name="control_desk_stand">Mode Penyangga Meja</string>
     <string name="control_soundscapes">Lanskap Suara Ambien</string>
     <string name="control_departments">Departemen &amp; Aliran Seni</string>
-
-    <!-- Placard & Details -->
+    <string name="tv_remote_hint">◄ ► Telusuri • OK Putar/Jeda • ▲ Info • ▼ Pengaturan</string>
+    <string name="feedback_shuffled">Mahakarya Diacak</string>
+    <string name="feedback_resumed">Slideshow Dilanjutkan</string>
+    <string name="feedback_paused">Slideshow Dijeda</string>
+    <string name="feedback_fav_added">Disimpan ke Galeri Pribadi</string>
+    <string name="feedback_fav_removed">Dihapus dari Galeri Pribadi</string>
+    <string name="feedback_audio">Audio: %1$s</string>
+    <string name="feedback_desk_stand_on">Jam Meja Aktif</string>
+    <string name="feedback_desk_stand_off">Mode Meja Nonaktif</string>
+    <string name="canvas_loading_title">Menyiapkan Koleksi dari The Met</string>
+    <string name="canvas_loading_desc">Mengambil mahakarya domain publik secara langsung dari API Akses Terbuka The Met…</string>
+    <string name="canvas_empty_favorites_title">Galeri Pribadi Anda Kosong</string>
+    <string name="canvas_empty_favorites_desc">Tandai mahakarya sebagai favorit saat menjelajah untuk menyusun koleksi pribadi Anda.</string>
+    <string name="canvas_explore_met">Jelajahi Koleksi Met</string>
+    <string name="canvas_empty_title">Belum Ada Karya Dimuat</string>
+    <string name="canvas_empty_desc">Hubungkan ke internet untuk memuat karya domain publik langsung dari API Akses Terbuka The Met.</string>
+    <string name="canvas_retry_connection">Coba Lagi</string>
+    <string name="canvas_categories_btn">Kategori</string>
     <string name="placard_fav_add">Tambah ke favorit</string>
     <string name="placard_fav_remove">Hapus dari favorit</string>
     <string name="placard_details">Detail Karya Seni</string>
     <string name="met_accession">Nomor Inventaris Met: %1$s</string>
     <string name="loading_category">Memuat %1$s dari API Museum Met…</string>
-
-    <!-- Details Modal -->
+    <string name="artwork_untitled">Tanpa Judul</string>
+    <string name="meta_classification">Klasifikasi: %1$s</string>
+    <string name="meta_dynasty">Dinasti: %1$s</string>
+    <string name="meta_reign">Masa Pemerintahan: %1$s</string>
+    <string name="meta_on_view_gallery">Dipamerkan di The Met Galeri %1$s</string>
     <string name="details_title">CATATAN KURATORIAL</string>
     <string name="details_close">Tutup Detail</string>
     <string name="details_label_date">Tanggal</string>
@@ -38,8 +58,6 @@
     <string name="details_curatorial_overview">Ringkasan Kuratorial</string>
     <string name="details_saved_private">Tersimpan di Galeri Pribadi</string>
     <string name="details_add_private">Tambah ke Galeri Pribadi</string>
-
-    <!-- Category / Department Dialog -->
     <string name="category_dialog_title">DEPARTEMEN &amp; ALIRAN SENI</string>
     <string name="category_dialog_subtitle">Saring Tayangan Slide dari Koleksi Museum Met</string>
     <string name="category_close">Tutup Layar Pilihan</string>
@@ -52,16 +70,32 @@
     <string name="category_badge_department">DEPARTEMEN MET</string>
     <string name="category_badge_favorites">GALERI PRIBADI</string>
     <string name="category_badge_collection">KOLEKSI LENGKAP</string>
-
-    <!-- Gallery Catalog Browser -->
+    <string name="cat_all_title">Semua Mahakarya</string>
+    <string name="cat_all_desc">Sorotan langsung dari semua departemen API Akses Terbuka The Met</string>
+    <string name="cat_favorites_title">Galeri Pribadi</string>
+    <string name="cat_favorites_desc">Koleksi pribadi karya seni favorit yang disimpan secara lokal</string>
+    <string name="cat_impressionism_title">Impresionisme</string>
+    <string name="cat_impressionism_desc">Pencarian langsung karya Impresionis di koleksi The Met</string>
+    <string name="cat_post_impressionism_title">Pasca-Impresionisme</string>
+    <string name="cat_post_impressionism_desc">Pencarian langsung karya Pasca-Impresionis di koleksi The Met</string>
+    <string name="cat_renaissance_title">Renaisans</string>
+    <string name="cat_renaissance_desc">Pencarian langsung karya Renaisans di koleksi The Met</string>
+    <string name="cat_dutch_title">Zaman Keemasan Belanda</string>
+    <string name="cat_dutch_desc">Pencarian langsung karya Zaman Keemasan Belanda di koleksi The Met</string>
+    <string name="cat_baroque_title">Barok</string>
+    <string name="cat_baroque_desc">Pencarian langsung karya Barok di koleksi The Met</string>
+    <string name="cat_ukiyoe_title">Ukiyo-e Jepang</string>
+    <string name="cat_ukiyoe_desc">Pencarian langsung cetakan balok kayu di koleksi The Met</string>
+    <string name="cat_met_department_desc">Departemen resmi Metropolitan Museum of Art (#%1$d)</string>
     <string name="browser_title">KATALOG MUSEUM METROPOLITAN</string>
     <string name="browser_subtitle">Jelajahi Masterkarya CC0 Domain Publik (%1$d Karya)</string>
     <string name="browser_close">Tutup Katalog</string>
     <string name="browser_search_placeholder">Cari judul karya atau seniman…</string>
     <string name="browser_search_desc">Cari</string>
+    <string name="browser_clear_search">Hapus Pencarian</string>
     <string name="browser_empty">Tidak ada karya yang cocok untuk \"%1$s\"</string>
-
-    <!-- Settings Drawer -->
+    <string name="browser_empty_collection">Belum ada karya dalam koleksi ini</string>
+    <string name="browser_favorite_desc">Favorit</string>
     <string name="settings_title">PENGATURAN BINGKAI &amp; KIOSK</string>
     <string name="settings_subtitle">Kustomisasi Pengalaman Android TV &amp; Penyangga Meja</string>
     <string name="settings_close">Tutup Pengaturan</string>
@@ -73,30 +107,26 @@
     <string name="settings_interval_3m">3 Menit</string>
     <string name="settings_interval_5m">5 Menit</string>
     <string name="settings_interval_10m">10 Menit</string>
-
     <string name="settings_autohide_title">Sembunyikan Plakat Otomatis</string>
-    <string name="settings_autohide_desc">Sembunyikan plakat karya otomatis setelah 5 detik</string>
+    <string name="settings_autohide_desc">Sembunyikan plakat otomatis setelah 12 detik</string>
     <string name="settings_autohide_sub">Sentuh layar atau tekan tombol apa saja untuk menampilkan kembali</string>
-
     <string name="settings_kenburns_title">Efek Ken Burns (Zoom Halus)</string>
     <string name="settings_kenburns_desc">Gerakan atmosferik lambat dan pembesaran pada karya seni resolusi tinggi</string>
-
+    <string name="settings_frame_matte_title">Bingkai Passepartout Museum</string>
+    <string name="settings_frame_matte_desc">Mengelilingi kanvas dengan bingkai emas &amp; mat gading hangat</string>
+    <string name="settings_shake_title">Goyangkan untuk Acak Karya</string>
+    <string name="settings_shake_desc">Goyangkan ponsel atau tablet perlahan untuk menemukan mahakarya acak</string>
     <string name="settings_clock_title">Tampilan Jam Mode Meja</string>
     <string name="settings_clock_desc">Menampilkan jam digital anggun dan tanggal</string>
-
     <string name="settings_backlight_title">Lampu Latar Kanvas Ambien</string>
     <string name="settings_backlight_desc">Mengambil warna dominan karya untuk memancarkan kilau lembut</string>
     <string name="settings_glow_intensity">Intensitas Kilau Cahaya</string>
     <string name="settings_glow_subtle">Lembut (35%)</string>
     <string name="settings_glow_balanced">Seimbang (65%)</string>
     <string name="settings_glow_vivid">Terang (100%)</string>
-
     <string name="settings_soundscapes_title">Lanskap Suara Ambien</string>
-
     <string name="settings_daydream_title">Integrasi Penghemat Layar Android TV</string>
     <string name="settings_daydream_desc">Untuk mengaktifkan ArtGallery TV sebagai penghemat layar default:\nBuka Pengaturan Android TV → Preferensi Perangkat → Penghemat Layar → Pilih \'ArtGallery TV\'.</string>
-
-    <!-- Patronage & Donation Support -->
     <string name="patron_header_title">PATRONASE MUSEUM</string>
     <string name="patron_header_subtitle">Dukung Masterkarya CC0 Tanpa Iklan</string>
     <string name="patron_close">Tutup</string>
@@ -104,46 +134,45 @@
     <string name="patron_thank_you">Terima kasih atas dukungan tulus Anda! ArtGallery TV 100% bebas iklan berkat pecinta seni seperti Anda.</string>
     <string name="patron_value_statement">ArtGallery TV menghadirkan mahakarya seni kelas dunia langsung ke ruang santai Anda tanpa iklan atau pelacakan data.</string>
     <string name="patron_google_play_tiers">Tingkat Google Play (Sekali Bayar)</string>
-    <string name="patron_tier_apprentice">Murid Galeri</string>
-    <string name="patron_tier_supporter">Pendukung Seni</string>
-    <string name="patron_tier_connoisseur">Pakar Seni</string>
-    <string name="patron_tier_benefactor">Donatur Utama</string>
     <string name="patron_btn_become">Dukung via Google Play (%1$s)</string>
-    <string name="patron_success_toast">Patronase dikonfirmasi! Terima kasih telah mendukung seni.</string>
-    <string name="patron_success_msg">Terima kasih! Anda kini terdaftar sebagai Patron Aktif (%1$s).</string>
-
-    <string name="patron_alt_channels">Saluran Dukungan Lainnya</string>
-    <string name="patron_paypal_show">PayPal &amp; QR</string>
-    <string name="patron_paypal_hide">Sembunyikan PayPal</string>
-    <string name="patron_kofi_btn">Beri Tip di Ko-fi</string>
-    <string name="patron_paypal_title">Transfer Langsung PayPal</string>
-    <string name="patron_paypal_scan_prompt">Pindai dari ponsel atau gunakan tautan langsung:</string>
-    <string name="patron_copy_link">Salin Tautan</string>
-    <string name="patron_open_web">Buka Web</string>
-    <string name="patron_toast_paypal_copied">Tautan PayPal disalin ke papan klip!</string>
-    <string name="patron_toast_kofi_copied">Tautan disalin ke papan klip: %1$s</string>
-    <string name="patron_privacy_note">Jaminan Privasi: 100% mendukung mode luring &amp; tanpa pelacakan data pengguna.</string>
-
-    <!-- Milestone Banner -->
+    <string name="patron_btn_become_plain">Jadilah Donatur via Google Play</string>
+    <string name="patron_billing_unavailable">Tingkatan Google Play Billing saat ini tidak tersedia di perangkat ini. Masuk ke Google Play Store untuk melihat opsi dukungan.</string>
+    <string name="patron_privacy_note">Jaminan Privasi: Tanpa Pelacakan Data Pengguna. Semua seni CC0 disediakan melalui API Akses Terbuka Metropolitan Museum of Art.</string>
     <string name="milestone_banner_text">Menikmati karya seni? Bantu jaga tetap bebas iklan</string>
     <string name="milestone_banner_support">Dukung</string>
     <string name="milestone_banner_dismiss">Tutup</string>
-
-    <!-- Support Settings Card -->
     <string name="settings_patron_title">DUKUNG ARTGALLERY TV</string>
     <string name="settings_patron_active_title">PATRON AKTIF MUSEUM</string>
     <string name="settings_patron_active_desc">Terima kasih atas kemurahan hati Anda! Kontribusi Anda memastikan ArtGallery TV tetap gratis dan dapat diakses siapa saja.</string>
     <string name="settings_patron_normal_desc">ArtGallery TV adalah kios seni terbuka yang privat dan tanpa iklan. Pertimbangkan untuk menjadi donatur.</string>
     <string name="settings_patron_btn_options">Opsi Patron</string>
     <string name="settings_patron_btn_become">Menjadi Patron</string>
-
-    <!-- Soundscape Titles & Descriptions -->
-    <string name="sound_silence">Galeri Hening</string>
-    <string name="sound_silence_desc">Kontemplasi visual murni</string>
-    <string name="sound_rain">Hujan di Skylight</string>
-    <string name="sound_rain_desc">Gerimis lembut di kubah kaca museum</string>
-    <string name="sound_waves">Semilir Angin Laut</string>
-    <string name="sound_waves_desc">Deburan ombak pesisir yang menenangkan</string>
-    <string name="sound_cafe">Taman Halaman Tengah</string>
-    <string name="sound_cafe_desc">Angin sore lembut di taman museum</string>
+    <string name="sound_mute">Bisu</string>
+    <string name="sound_mute_desc">Suasana museum yang hening</string>
+    <string name="sound_museum_hall">Aula Museum</string>
+    <string name="sound_museum_hall_desc">Gema tenang dari aula seni megah</string>
+    <string name="sound_rain">Hujan di Atap Kaca</string>
+    <string name="sound_rain_desc">Rintik hujan lembut di kubah kaca</string>
+    <string name="sound_piano">Piano Galeri</string>
+    <string name="sound_piano_desc">Melodi klasik ambien yang lembut</string>
+    <string name="sound_hearth">Perapian Hangat</string>
+    <string name="sound_hearth_desc">Suara hangat perapian museum</string>
+    <string name="sound_ocean">Galeri Pesisir</string>
+    <string name="sound_ocean_desc">Ombak tenang &amp; angin laut lembut</string>
+    <string name="shake_card_title">Gerakan Goyang</string>
+    <string name="shake_card_subtitle">Goyangkan perangkat untuk memicu aksi</string>
+    <string name="shake_sensitivity_label">Sensitivitas: %1$s</string>
+    <string name="shake_tier_high">Tinggi</string>
+    <string name="shake_tier_high_desc">Aktif dengan ayunan pergelangan ringan</string>
+    <string name="shake_tier_standard">Standar</string>
+    <string name="shake_tier_standard_desc">Goyangan tangan yang disengaja</string>
+    <string name="shake_tier_low">Rendah</string>
+    <string name="shake_tier_low_desc">Goyangan kuat (mencegah pemicuan tidak sengaja)</string>
+    <string name="shake_preset_gentle">Lembut (1.8g)</string>
+    <string name="shake_preset_normal">Normal (2.5g)</string>
+    <string name="shake_preset_firm">Kuat (3.5g)</string>
+    <string name="rating_dialog_title">Menikmati %1$s?</string>
+    <string name="rating_dialog_message">Apakah aplikasi ini bermanfaat sejauh ini?</string>
+    <string name="rating_dialog_positive">Ya, suka sekali!</string>
+    <string name="rating_dialog_negative">Perlu perbaikan</string>
 </resources>

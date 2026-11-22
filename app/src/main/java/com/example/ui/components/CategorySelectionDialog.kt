@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,7 +23,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Palette
@@ -41,10 +41,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,6 +56,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.example.R
+import com.example.data.MetMuseumRepository
 import com.example.data.model.CategoryType
 import com.example.data.model.MuseumCategory
 import com.example.ui.theme.ChampagneGold
@@ -74,10 +78,10 @@ fun CategorySelectionDialog(
     var selectedFilterType by remember { mutableStateOf<CategoryType?>(null) }
 
     val filterOptions = listOf(
-        null to "All Categories",
-        CategoryType.MOVEMENT to "Art Movements",
-        CategoryType.DEPARTMENT to "Met Departments",
-        CategoryType.FAVORITES to "Private Gallery"
+        null to R.string.category_all,
+        CategoryType.MOVEMENT to R.string.category_movements,
+        CategoryType.DEPARTMENT to R.string.category_departments,
+        CategoryType.FAVORITES to R.string.category_favorites
     )
 
     val filteredCategories = remember(categories, selectedFilterType) {
@@ -104,7 +108,6 @@ fun CategorySelectionDialog(
                     .fillMaxSize()
                     .padding(24.dp)
             ) {
-                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -123,7 +126,7 @@ fun CategorySelectionDialog(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "DEPARTMENTS & ART MOVEMENTS",
+                                text = stringResource(R.string.category_dialog_title),
                                 style = MaterialTheme.typography.headlineMedium.copy(
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
@@ -134,7 +137,7 @@ fun CategorySelectionDialog(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "Filter Slideshow using Met Museum API Collections",
+                                text = stringResource(R.string.category_dialog_subtitle),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MutedSlate,
                                 maxLines = 1,
@@ -150,7 +153,7 @@ fun CategorySelectionDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close Selection Screen",
+                            contentDescription = stringResource(R.string.category_close),
                             tint = WarmIvory,
                             modifier = Modifier.size(24.dp)
                         )
@@ -159,29 +162,36 @@ fun CategorySelectionDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Filter Tabs Row
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    items(filterOptions) { (type, label) ->
+                    items(filterOptions) { (type, labelRes) ->
                         val isSelected = selectedFilterType == type
+                        var chipFocused by remember { mutableStateOf(false) }
                         Box(
                             modifier = Modifier
+                                .onFocusChanged { chipFocused = it.isFocused }
                                 .clip(RoundedCornerShape(20.dp))
-                                .background(if (isSelected) ChampagneGold else SurfaceGlass)
+                                .background(
+                                    when {
+                                        isSelected -> ChampagneGold
+                                        chipFocused -> ChampagneGold.copy(alpha = 0.22f)
+                                        else -> SurfaceGlass
+                                    }
+                                )
                                 .border(
-                                    1.dp,
-                                    if (isSelected) ChampagneGold else DarkBorder,
-                                    RoundedCornerShape(20.dp)
+                                    width = if (chipFocused) 2.dp else 1.dp,
+                                    color = if (isSelected || chipFocused) ChampagneGold else DarkBorder,
+                                    shape = RoundedCornerShape(20.dp)
                                 )
                                 .clickable { selectedFilterType = type }
                                 .padding(horizontal = 18.dp, vertical = 10.dp)
                         ) {
                             Text(
-                                text = label,
+                                text = stringResource(labelRes),
                                 style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                    fontWeight = if (isSelected || chipFocused) FontWeight.Bold else FontWeight.Medium
                                 ),
                                 color = if (isSelected) DarkObsidian else WarmIvory
                             )
@@ -191,7 +201,6 @@ fun CategorySelectionDialog(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Grid of Categories (Movements & Departments)
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(minSize = 280.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -199,15 +208,22 @@ fun CategorySelectionDialog(
                     contentPadding = PaddingValues(bottom = 32.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    items(filteredCategories) { category ->
+                    items(filteredCategories, key = { it.id }) { category ->
                         val isActive = activeCategory.id == category.id
+                        var cardFocused by remember { mutableStateOf(false) }
+                        val cardScale by animateFloatAsState(
+                            targetValue = if (cardFocused) 1.03f else 1.0f,
+                            label = "CategoryCardScale"
+                        )
                         Card(
                             colors = CardDefaults.cardColors(containerColor = SurfaceGlass),
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier
+                                .scale(cardScale)
+                                .onFocusChanged { cardFocused = it.isFocused }
                                 .border(
-                                    width = if (isActive) 2.dp else 1.dp,
-                                    color = if (isActive) ChampagneGold else GoldLeafBorder,
+                                    width = if (isActive || cardFocused) 2.5.dp else 1.dp,
+                                    color = if (isActive || cardFocused) ChampagneGold else GoldLeafBorder,
                                     shape = RoundedCornerShape(14.dp)
                                 )
                                 .clickable {
@@ -228,6 +244,7 @@ fun CategorySelectionDialog(
                                         AsyncImage(
                                             model = ImageRequest.Builder(LocalContext.current)
                                                 .data(category.thumbnailUrl)
+                                                .setHeader("User-Agent", MetMuseumRepository.USER_AGENT)
                                                 .crossfade(true)
                                                 .build(),
                                             contentDescription = category.title,
@@ -267,7 +284,7 @@ fun CategorySelectionDialog(
                                                 )
                                                 Spacer(modifier = Modifier.width(4.dp))
                                                 Text(
-                                                    text = "ACTIVE",
+                                                    text = stringResource(R.string.category_badge_active),
                                                     style = MaterialTheme.typography.labelMedium.copy(
                                                         fontWeight = FontWeight.Bold,
                                                         fontSize = 11.sp,
@@ -286,12 +303,14 @@ fun CategorySelectionDialog(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = when (category.categoryType) {
-                                                CategoryType.MOVEMENT -> "ART MOVEMENT"
-                                                CategoryType.DEPARTMENT -> "MET DEPARTMENT"
-                                                CategoryType.FAVORITES -> "PRIVATE GALLERY"
-                                                CategoryType.ALL -> "FULL COLLECTION"
-                                            },
+                                            text = stringResource(
+                                                when (category.categoryType) {
+                                                    CategoryType.MOVEMENT -> R.string.category_badge_movement
+                                                    CategoryType.DEPARTMENT -> R.string.category_badge_department
+                                                    CategoryType.FAVORITES -> R.string.category_badge_favorites
+                                                    CategoryType.ALL -> R.string.category_badge_collection
+                                                }
+                                            ),
                                             style = MaterialTheme.typography.labelMedium.copy(
                                                 fontSize = 11.sp,
                                                 fontWeight = FontWeight.Bold,

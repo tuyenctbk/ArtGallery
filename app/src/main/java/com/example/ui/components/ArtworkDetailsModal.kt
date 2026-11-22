@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Museum
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,14 +39,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
+import coil.size.Precision
+import com.example.R
+import com.example.data.MetMuseumRepository
 import com.example.data.model.Artwork
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.DarkBorder
@@ -96,7 +101,7 @@ fun ArtworkDetailsModal(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "CURATORIAL RECORD",
+                            text = stringResource(R.string.details_title),
                             style = MaterialTheme.typography.titleLarge.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Serif
@@ -112,7 +117,7 @@ fun ArtworkDetailsModal(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close Details",
+                            contentDescription = stringResource(R.string.details_close),
                             tint = WarmIvory,
                             modifier = Modifier.size(24.dp)
                         )
@@ -128,15 +133,28 @@ fun ArtworkDetailsModal(
                         .height(300.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(SurfaceGlass)
-                        .border(1.dp, DarkBorder, RoundedCornerShape(12.dp))
+                        .border(1.dp, DarkBorder, RoundedCornerShape(12.dp)),
+                    contentAlignment = Alignment.Center
                 ) {
-                    AsyncImage(
+                    SubcomposeAsyncImage(
                         model = ImageRequest.Builder(LocalContext.current)
                             .data(artwork.imageUrl)
+                            .setHeader("User-Agent", MetMuseumRepository.USER_AGENT)
+                            .size(1600, 1600)
+                            .precision(Precision.INEXACT)
                             .crossfade(true)
                             .build(),
                         contentDescription = artwork.title,
                         contentScale = ContentScale.Fit,
+                        loading = {
+                            Box(contentAlignment = Alignment.Center) {
+                                CircularProgressIndicator(
+                                    color = ChampagneGold,
+                                    strokeWidth = 2.dp,
+                                    modifier = Modifier.size(32.dp)
+                                )
+                            }
+                        },
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -178,13 +196,19 @@ fun ArtworkDetailsModal(
 
                 // Metadata Grid
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DetailRow("Date", artwork.objectDate)
-                    DetailRow("Medium", artwork.medium)
-                    DetailRow("Dimensions", artwork.dimensions)
-                    DetailRow("Department", artwork.department)
-                    DetailRow("Culture / Period", listOfNotNull(artwork.culture.takeIf { it.isNotEmpty() }, artwork.period.takeIf { it.isNotEmpty() }).joinToString(" • "))
-                    DetailRow("Credit Line", artwork.creditLine)
-                    DetailRow("Accession Number", artwork.accessionNumber)
+                    DetailRow(stringResource(R.string.details_label_date), artwork.objectDate)
+                    DetailRow(stringResource(R.string.details_label_medium), artwork.medium)
+                    DetailRow(stringResource(R.string.details_label_dimensions), artwork.dimensions)
+                    DetailRow(stringResource(R.string.details_label_department), artwork.department)
+                    DetailRow(
+                        stringResource(R.string.details_label_culture),
+                        listOfNotNull(
+                            artwork.culture.takeIf { it.isNotEmpty() },
+                            artwork.period.takeIf { it.isNotEmpty() }
+                        ).joinToString(" • ")
+                    )
+                    DetailRow(stringResource(R.string.details_label_credit), artwork.creditLine)
+                    DetailRow(stringResource(R.string.details_label_accession), artwork.accessionNumber)
                 }
 
                 if (artwork.description.isNotEmpty()) {
@@ -192,7 +216,7 @@ fun ArtworkDetailsModal(
                     HorizontalDivider(color = DarkBorder)
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = "Curatorial Overview",
+                        text = stringResource(R.string.details_curatorial_overview),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Serif
@@ -232,7 +256,7 @@ fun ArtworkDetailsModal(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isFavorite) "Saved in Private Gallery" else "Add to Private Gallery",
+                            text = stringResource(if (isFavorite) R.string.details_saved_private else R.string.details_add_private),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = if (isFavorite) WarmIvory else DarkObsidian
                         )

@@ -1,13 +1,16 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,11 +36,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
@@ -70,20 +77,26 @@ fun MuseumPlacard(
         ),
         label = "HeartScale"
     )
+    var cardFocused by remember { mutableStateOf(false) }
 
     AnimatedVisibility(
         visible = isVisible,
-        enter = fadeIn() + slideInVertically { it / 2 },
-        exit = fadeOut() + slideOutVertically { it / 2 },
+        enter = fadeIn(tween(350)) + slideInVertically { it / 2 },
+        exit = fadeOut(tween(350)) + slideOutVertically { it / 2 },
         modifier = modifier
     ) {
         Column(
             modifier = Modifier
                 .testTag("museum_placard")
+                .onFocusChanged { cardFocused = it.isFocused }
                 .shadow(20.dp, RoundedCornerShape(16.dp))
                 .clip(RoundedCornerShape(16.dp))
                 .background(SurfaceGlass)
-                .border(1.5.dp, GoldLeafBorder, RoundedCornerShape(16.dp))
+                .border(
+                    width = if (cardFocused) 2.5.dp else 1.5.dp,
+                    color = if (cardFocused) ChampagneGold else GoldLeafBorder,
+                    shape = RoundedCornerShape(16.dp)
+                )
                 .clickable { onClickInfo() }
                 .padding(horizontal = 22.dp, vertical = 16.dp)
                 .widthIn(max = 520.dp)
@@ -98,23 +111,25 @@ fun MuseumPlacard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.weight(1f, fill = false)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(ChampagneGold.copy(alpha = 0.2f))
-                            .padding(horizontal = 7.dp, vertical = 3.dp)
-                    ) {
-                        Text(
-                            text = artwork.department.uppercase(),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.7.sp
-                            ),
-                            color = ChampagneGold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                    if (artwork.department.isNotBlank()) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(ChampagneGold.copy(alpha = 0.2f))
+                                .padding(horizontal = 7.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = artwork.department.uppercase(),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.7.sp
+                                ),
+                                color = ChampagneGold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
 
                     if (artwork.period.isNotEmpty()) {
@@ -169,87 +184,94 @@ fun MuseumPlacard(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            // Artwork Title
-            Text(
-                text = artwork.title,
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Serif
-                ),
-                color = WarmIvory,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            // Artist Name
-            Text(
-                text = artwork.artistDisplayName,
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = FontFamily.Serif
-                ),
-                color = ChampagneGold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            if (artwork.artistDisplayBio.isNotEmpty()) {
-                Text(
-                    text = artwork.artistDisplayBio,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
-                    color = MutedSlate,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // Date, Medium, Accession Number
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (artwork.objectDate.isNotEmpty()) {
+            // Smooth cross-slide animation when artwork changes
+            AnimatedContent(
+                targetState = artwork,
+                transitionSpec = {
+                    (fadeIn(tween(420)) + slideInVertically(tween(420)) { it / 6 })
+                        .togetherWith(fadeOut(tween(260)))
+                },
+                label = "PlacardMetadata"
+            ) { art ->
+                Column {
                     Text(
-                        text = artwork.objectDate,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            color = WarmIvory
-                        )
+                        text = art.title,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Serif
+                        ),
+                        color = WarmIvory,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
-                }
-                if (artwork.objectDate.isNotEmpty() && artwork.medium.isNotEmpty()) {
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
                     Text(
-                        text = " • ",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MutedSlate
-                    )
-                }
-                if (artwork.medium.isNotEmpty()) {
-                    Text(
-                        text = artwork.medium,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MutedSlate,
+                        text = art.artistDisplayName,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontFamily = FontFamily.Serif
+                        ),
+                        color = ChampagneGold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                }
-            }
 
-            if (artwork.accessionNumber.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = androidx.compose.ui.res.stringResource(
-                        com.example.R.string.met_accession,
-                        artwork.accessionNumber
-                    ),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp),
-                    color = MutedSlate.copy(alpha = 0.7f)
-                )
+                    if (art.artistDisplayBio.isNotEmpty()) {
+                        Text(
+                            text = art.artistDisplayBio,
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp),
+                            color = MutedSlate,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (art.objectDate.isNotEmpty()) {
+                            Text(
+                                text = art.objectDate,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = WarmIvory
+                                )
+                            )
+                        }
+                        if (art.objectDate.isNotEmpty() && art.medium.isNotEmpty()) {
+                            Text(
+                                text = " • ",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MutedSlate
+                            )
+                        }
+                        if (art.medium.isNotEmpty()) {
+                            Text(
+                                text = art.medium,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MutedSlate,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    if (art.accessionNumber.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = androidx.compose.ui.res.stringResource(
+                                com.example.R.string.met_accession,
+                                art.accessionNumber
+                            ),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 11.sp),
+                            color = MutedSlate.copy(alpha = 0.7f)
+                        )
+                    }
+                }
             }
         }
     }

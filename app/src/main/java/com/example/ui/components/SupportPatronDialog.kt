@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -49,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.android.billingclient.api.ProductDetails
+import com.example.R
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkObsidian
@@ -88,7 +90,6 @@ fun SupportPatronDialog(
                     .padding(24.dp)
                     .verticalScroll(rememberScrollState())
             ) {
-                // Header with Gold Accent
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -105,7 +106,7 @@ fun SupportPatronDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Favorite,
-                                contentDescription = "Patron",
+                                contentDescription = stringResource(R.string.patron_header_title),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(22.dp)
                             )
@@ -113,7 +114,7 @@ fun SupportPatronDialog(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column {
                             Text(
-                                text = "MUSEUM PATRONAGE",
+                                text = stringResource(R.string.patron_header_title),
                                 style = MaterialTheme.typography.titleMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Serif
@@ -121,7 +122,7 @@ fun SupportPatronDialog(
                                 color = ChampagneGold
                             )
                             Text(
-                                text = "Support Ad-Free CC0 Masterpieces",
+                                text = stringResource(R.string.patron_header_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MutedSlate
                             )
@@ -136,7 +137,7 @@ fun SupportPatronDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.patron_close),
                             tint = WarmIvory,
                             modifier = Modifier.size(24.dp)
                         )
@@ -147,7 +148,6 @@ fun SupportPatronDialog(
                 HorizontalDivider(color = DarkBorder)
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Patron Recognition Badge if already a patron
                 if (isPatron) {
                     Box(
                         modifier = Modifier
@@ -160,19 +160,19 @@ fun SupportPatronDialog(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.Star,
-                                contentDescription = "Patron Badge",
+                                contentDescription = stringResource(R.string.patron_active_badge, patronTier),
                                 tint = ChampagneGold,
                                 modifier = Modifier.size(28.dp)
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Column {
                                 Text(
-                                    text = "Active Museum Patron ($patronTier)",
+                                    text = stringResource(R.string.patron_active_badge, patronTier),
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                     color = ChampagneGold
                                 )
                                 Text(
-                                    text = "Thank you for your generous patronage! ArtGallery TV is 100% ad-free thanks to art lovers like you.",
+                                    text = stringResource(R.string.patron_thank_you),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = WarmIvory
                                 )
@@ -182,9 +182,8 @@ fun SupportPatronDialog(
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
-                // Value Statement Card
                 Text(
-                    text = "ArtGallery TV brings world-class CC0 public domain masterworks directly to your living room and desk frame without advertisements, data tracking, or algorithmic noise. Your voluntary contribution via Google Play Billing funds continuous collection updates and 4K optimization.",
+                    text = stringResource(R.string.patron_value_statement),
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                     color = WarmIvory,
                     lineHeight = 19.sp
@@ -193,7 +192,7 @@ fun SupportPatronDialog(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 Text(
-                    text = "Google Play In-App Tiers (One-Time)",
+                    text = stringResource(R.string.patron_google_play_tiers),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = ChampagneGold
                 )
@@ -258,9 +257,7 @@ fun SupportPatronDialog(
                     val selectedPrice = selectedProduct.oneTimePurchaseOfferDetails?.formattedPrice ?: ""
 
                     Button(
-                        onClick = {
-                            onLaunchBilling(selectedProduct.productId)
-                        },
+                        onClick = { onLaunchBilling(selectedProduct.productId) },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ChampagneGold,
                             contentColor = DarkObsidian
@@ -279,9 +276,9 @@ fun SupportPatronDialog(
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = if (selectedPrice.isNotEmpty()) {
-                                "Become a Patron with Google Play ($selectedPrice)"
+                                stringResource(R.string.patron_btn_become, selectedPrice)
                             } else {
-                                "Become a Patron with Google Play"
+                                stringResource(R.string.patron_btn_become_plain)
                             },
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
                         )
@@ -297,7 +294,7 @@ fun SupportPatronDialog(
                             .testTag("billing_unavailable_card")
                     ) {
                         Text(
-                            text = "Google Play Billing tiers are currently unavailable on this device or store session. Sign in to Google Play Store to view live patronage options.",
+                            text = stringResource(R.string.patron_billing_unavailable),
                             style = MaterialTheme.typography.bodySmall,
                             color = MutedSlate,
                             textAlign = TextAlign.Center,
@@ -308,9 +305,8 @@ fun SupportPatronDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Privacy Commitment Note
                 Text(
-                    text = "Privacy Guarantee: Zero User Data Tracking. All CC0 art is provided via The Metropolitan Museum of Art Open Access API.",
+                    text = stringResource(R.string.patron_privacy_note),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                     color = MutedSlate,
                     textAlign = TextAlign.Center,

@@ -6,7 +6,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Deep Obsidian Gallery Wall Base -->
+    <!-- Full-Bleed Rich Royal Museum Sapphire Gallery Wall -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
             <gradient
@@ -15,30 +15,30 @@
                 android:endX="108"
                 android:endY="108"
                 android:type="linear">
-                <item android:offset="0.0" android:color="#0E1118" />
-                <item android:offset="0.5" android:color="#151924" />
-                <item android:offset="1.0" android:color="#0A0C12" />
+                <item android:offset="0.0" android:color="#FF244370" />
+                <item android:offset="0.5" android:color="#FF1A3358" />
+                <item android:offset="1.0" android:color="#FF132542" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Warm Ambient Backlight Halo (Ambilight Museum Glow) -->
+    <!-- Warm Ambient Golden Museum Gallery Backlight (Fills Full Canvas) -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:centerX="54"
-                android:centerY="52"
-                android:gradientRadius="46"
+                android:centerY="50"
+                android:gradientRadius="56"
                 android:type="radial">
-                <item android:offset="0.0" android:color="#55E5C158" />
-                <item android:offset="0.6" android:color="#22C89D3C" />
-                <item android:offset="1.0" android:color="#000E1118" />
+                <item android:offset="0.0" android:color="#77F2C95D" />
+                <item android:offset="0.55" android:color="#33D4AF37" />
+                <item android:offset="1.0" android:color="#00132542" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Subtle Gallery Spotlight Cone from Top -->
+    <!-- Soft Overhead Gallery Spotlight Beam -->
     <path
-        android:fillColor="#14FAF7EE"
-        android:pathData="M34,0 L74,0 L94,108 L14,108 Z" />
+        android:fillColor="#1FFAF7EE"
+        android:pathData="M30,0 L78,0 L98,108 L10,108 Z" />
 </vector>

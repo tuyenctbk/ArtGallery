@@ -1,31 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ArtGallery TV</string>
-    
-    <!-- Splash & Brand -->
+    <string name="brand_title_upper">ARTGALLERY TV</string>
+    <string name="brand_badge_met">MET</string>
     <string name="splash_museum_title">THE METROPOLITAN MUSEUM OF ART</string>
-    <string name="splash_tagline">Шедевры 4K CC0 общественного достояния • Атмосферная заставка</string>
-    <string name="splash_loading">Открытие кураторской галереи…</string>
+    <string name="splash_tagline">Шедевры 4K CC0 Open Access • Атмосферная Арт-Рамка</string>
+    <string name="splash_loading">Подборка живой коллекции…</string>
+    <string name="splash_emblem_desc">Эмблема ArtGallery TV</string>
     <string name="kiosk_brand_subtitle">Музей Метрополитен • CC0 4K</string>
-
-    <!-- Navigation & Playback Controls -->
     <string name="control_prev">Предыдущая картина</string>
     <string name="control_next">Следующая картина</string>
     <string name="control_play">Запустить слайд-шоу</string>
     <string name="control_pause">Приостановить слайд-шоу</string>
+    <string name="control_shuffle">Случайный шедевр</string>
     <string name="control_browse">Обзор галереи</string>
     <string name="control_settings">Настройки</string>
     <string name="control_desk_stand">Режим настольной подставки</string>
     <string name="control_soundscapes">Звуковые пейзажи</string>
     <string name="control_departments">Отделы и направления</string>
-
-    <!-- Placard & Details -->
+    <string name="tv_remote_hint">◄ ► Листать • OK Пауза • ▲ Инфо • ▼ Настройки</string>
+    <string name="feedback_shuffled">Случайный шедевр</string>
+    <string name="feedback_resumed">Слайд-шоу продолжено</string>
+    <string name="feedback_paused">Слайд-шоу на паузе</string>
+    <string name="feedback_fav_added">Сохранено в Личной галерее</string>
+    <string name="feedback_fav_removed">Удалено из Личной галереи</string>
+    <string name="feedback_audio">Аудио: %1$s</string>
+    <string name="feedback_desk_stand_on">Настольные часы включены</string>
+    <string name="feedback_desk_stand_off">Настольный режим выключен</string>
+    <string name="canvas_loading_title">Загрузка коллекции музея Метрополитен</string>
+    <string name="canvas_loading_desc">Получение шедевров общественного достояния через Open Access API музея Метрополитен…</string>
+    <string name="canvas_empty_favorites_title">Ваша Личная галерея пуста</string>
+    <string name="canvas_empty_favorites_desc">Добавляйте шедевры в избранное во время просмотра, чтобы собрать собственную коллекцию.</string>
+    <string name="canvas_explore_met">Открыть коллекцию Мет</string>
+    <string name="canvas_empty_title">Картины не загружены</string>
+    <string name="canvas_empty_desc">Подключитесь к интернету, чтобы загрузить произведения из Open Access API музея Метрополитен.</string>
+    <string name="canvas_retry_connection">Повторить</string>
+    <string name="canvas_categories_btn">Категории</string>
     <string name="placard_fav_add">Добавить в избранное</string>
     <string name="placard_fav_remove">Удалить из избранного</string>
     <string name="placard_details">О картине</string>
     <string name="met_accession">Инв. номер Мет: %1$s</string>
     <string name="loading_category">Загрузка %1$s из API Музея Метрополитен…</string>
-
-    <!-- Details Modal -->
+    <string name="artwork_untitled">Без названия</string>
+    <string name="meta_classification">Классификация: %1$s</string>
+    <string name="meta_dynasty">Династия: %1$s</string>
+    <string name="meta_reign">Правление: %1$s</string>
+    <string name="meta_on_view_gallery">В экспозиции Мет, Зал %1$s</string>
     <string name="details_title">КУРАТОРСКАЯ ЗАПИСЬ</string>
     <string name="details_close">Закрыть</string>
     <string name="details_label_date">Дата создания</string>
@@ -38,8 +58,6 @@
     <string name="details_curatorial_overview">Кураторский обзор</string>
     <string name="details_saved_private">Сохранено в Личную галерею</string>
     <string name="details_add_private">В Личную галерею</string>
-
-    <!-- Category / Department Dialog -->
     <string name="category_dialog_title">ОТДЕЛЫ И НАПРАВЛЕНИЯ В ИСКУССТВЕ</string>
     <string name="category_dialog_subtitle">Фильтр слайд-шоу по коллекциям Музея Метрополитен</string>
     <string name="category_close">Закрыть выбор</string>
@@ -52,16 +70,32 @@
     <string name="category_badge_department">ОТДЕЛ МУЗЕЯ</string>
     <string name="category_badge_favorites">ЛИЧНАЯ ГАЛЕРЕЯ</string>
     <string name="category_badge_collection">ВСЯ КОЛЛЕКЦИЯ</string>
-
-    <!-- Gallery Catalog Browser -->
+    <string name="cat_all_title">Все шедевры</string>
+    <string name="cat_all_desc">Подборка лучших произведений из всех отделов Open Access API музея Метрополитен</string>
+    <string name="cat_favorites_title">Личная галерея</string>
+    <string name="cat_favorites_desc">Ваша персональная коллекция избранных работ, хранящаяся локально</string>
+    <string name="cat_impressionism_title">Импрессионизм</string>
+    <string name="cat_impressionism_desc">Поиск работ импрессионистов в коллекции Метрополитен</string>
+    <string name="cat_post_impressionism_title">Постимпрессионизм</string>
+    <string name="cat_post_impressionism_desc">Поиск работ постимпрессионистов в коллекции Метрополитен</string>
+    <string name="cat_renaissance_title">Ренессанс</string>
+    <string name="cat_renaissance_desc">Поиск произведений эпохи Возрождения в коллекции Метрополитен</string>
+    <string name="cat_dutch_title">Голландский золотой век</string>
+    <string name="cat_dutch_desc">Поиск работ голландских мастеров Золотого века в коллекции Метрополитен</string>
+    <string name="cat_baroque_title">Барокко</string>
+    <string name="cat_baroque_desc">Поиск произведений эпохи барокко в коллекции Метрополитен</string>
+    <string name="cat_ukiyoe_title">Японское Укиё-э</string>
+    <string name="cat_ukiyoe_desc">Поиск ксилографий укиё-э в коллекции Метрополитен</string>
+    <string name="cat_met_department_desc">Официальный отдел Метрополитен-музея (#%1$d)</string>
     <string name="browser_title">КАТАЛОГ МУЗЕЯ МЕТРОПОЛИТЕН</string>
     <string name="browser_subtitle">Шедевры общественного достояния CC0 (%1$d картин)</string>
     <string name="browser_close">Закрыть каталог</string>
     <string name="browser_search_placeholder">Поиск по названию или автору…</string>
     <string name="browser_search_desc">Поиск</string>
+    <string name="browser_clear_search">Очистить поиск</string>
     <string name="browser_empty">Картины по запросу \"%1$s\" не найдены</string>
-
-    <!-- Settings Drawer -->
+    <string name="browser_empty_collection">В этой коллекции пока нет работ</string>
+    <string name="browser_favorite_desc">Избранное</string>
     <string name="settings_title">НАСТРОЙКИ КИОСКА И РАМКИ</string>
     <string name="settings_subtitle">Персонализация для Android TV и рабочего стола</string>
     <string name="settings_close">Закрыть настройки</string>
@@ -73,30 +107,26 @@
     <string name="settings_interval_3m">3 минуты</string>
     <string name="settings_interval_5m">5 минут</string>
     <string name="settings_interval_10m">10 минут</string>
-
     <string name="settings_autohide_title">Скрывать музейную табличку</string>
-    <string name="settings_autohide_desc">Автоматически скрывать через 5 секунд</string>
+    <string name="settings_autohide_desc">Скрывать табличку автоматически через 12 секунд</string>
     <string name="settings_autohide_sub">Коснитесь экрана или пульта, чтобы показать снова</string>
-
     <string name="settings_kenburns_title">Эффект Кена Бёрнса (Плавный зум)</string>
     <string name="settings_kenburns_desc">Мягкое панорамирование и приближение на полотнах в высоком разрешении</string>
-
+    <string name="settings_frame_matte_title">Музейная рама с паспарту</string>
+    <string name="settings_frame_matte_desc">Оформляет полотно в золочёную раму и тёплое паспарту цвета слоновой кости</string>
+    <string name="settings_shake_title">Встряхнуть для смены картины</string>
+    <string name="settings_shake_desc">Слегка встряхните телефон или планшет для случайного шедевра</string>
     <string name="settings_clock_title">Часы для настольного режима</string>
     <string name="settings_clock_desc">Элегантные цифровые часы и дата для док-станции</string>
-
     <string name="settings_backlight_title">Атмосферная фоновая подсветка</string>
     <string name="settings_backlight_desc">Мягкое свечение на основе доминирующих оттенков картины</string>
     <string name="settings_glow_intensity">Интенсивность подсветки</string>
     <string name="settings_glow_subtle">Мягкая (35%)</string>
     <string name="settings_glow_balanced">Сбалансированная (65%)</string>
     <string name="settings_glow_vivid">Насыщенная (100%)</string>
-
     <string name="settings_soundscapes_title">Звуковые пейзажи</string>
-
     <string name="settings_daydream_title">Интеграция с заставкой Android TV</string>
     <string name="settings_daydream_desc">Чтобы выбрать ArtGallery TV заставкой по умолчанию:\nПерейдите в Настройки ТВ → Настройки устройства → Заставка → Выберите \'ArtGallery TV\'.</string>
-
-    <!-- Patronage & Donation Support -->
     <string name="patron_header_title">МУЗЕЙНОЕ МЕЦЕНАТСТВО</string>
     <string name="patron_header_subtitle">Поддержите шедевры CC0 без рекламы</string>
     <string name="patron_close">Закрыть</string>
@@ -104,46 +134,45 @@
     <string name="patron_thank_you">Спасибо за вашу щедрую поддержку! ArtGallery TV работает на 100% без рекламы благодаря ценителям искусства.</string>
     <string name="patron_value_statement">ArtGallery TV приносит мировые шедевры искусства прямо в вашу гостиную без рекламы, сбора данных и алгоритмов.</string>
     <string name="patron_google_play_tiers">Уровни Google Play (Разовый взнос)</string>
-    <string name="patron_tier_apprentice">Ученик галереи</string>
-    <string name="patron_tier_supporter">Друг искусства</string>
-    <string name="patron_tier_connoisseur">Знаток живописи</string>
-    <string name="patron_tier_benefactor">Почётный меценат</string>
     <string name="patron_btn_become">Стать меценатом через Google Play (%1$s)</string>
-    <string name="patron_success_toast">Поддержка подтверждена! Спасибо за вклад в искусство.</string>
-    <string name="patron_success_msg">Спасибо! Вы отмечены как Активный Меценат (%1$s).</string>
-
-    <string name="patron_alt_channels">Другие способы поддержки</string>
-    <string name="patron_paypal_show">PayPal и QR-код</string>
-    <string name="patron_paypal_hide">Скрыть PayPal</string>
-    <string name="patron_kofi_btn">Поддержать на Ko-fi</string>
-    <string name="patron_paypal_title">Прямой перевод PayPal</string>
-    <string name="patron_paypal_scan_prompt">Отсканируйте камерой или перейдите по ссылке:</string>
-    <string name="patron_copy_link">Скопировать ссылку</string>
-    <string name="patron_open_web">Открыть сайт</string>
-    <string name="patron_toast_paypal_copied">Ссылка PayPal скопирована в буфер обмена!</string>
-    <string name="patron_toast_kofi_copied">Ссылка скопирована в буфер обмена: %1$s</string>
-    <string name="patron_privacy_note">Конфиденциальность: 100% автономная работа без сбора пользовательских данных.</string>
-
-    <!-- Milestone Banner -->
+    <string name="patron_btn_become_plain">Стать меценатом через Google Play</string>
+    <string name="patron_billing_unavailable">Уровни оплаты Google Play сейчас недоступны на этом устройстве. Войдите в Google Play Store, чтобы увидеть варианты поддержки.</string>
+    <string name="patron_privacy_note">Гарантия конфиденциальности: без отслеживания данных. Все произведения CC0 загружаются через Open Access API музея Метрополитен.</string>
     <string name="milestone_banner_text">Нравится искусство? Помогите нам оставаться без рекламы</string>
     <string name="milestone_banner_support">Поддержать</string>
     <string name="milestone_banner_dismiss">Закрыть</string>
-
-    <!-- Support Settings Card -->
     <string name="settings_patron_title">ПОДДЕРЖАТЬ ARTGALLERY TV</string>
     <string name="settings_patron_active_title">АКТИВНЫЙ МЕЦЕНАТ МУЗЕЯ</string>
     <string name="settings_patron_active_desc">Спасибо за вклад! Ваша поддержка позволяет ArtGallery TV оставаться доступным и без рекламы.</string>
     <string name="settings_patron_normal_desc">ArtGallery TV — это открытый и свободный от рекламы музейный киоск. Будем признательны за вашу поддержку.</string>
     <string name="settings_patron_btn_options">Варианты поддержки</string>
     <string name="settings_patron_btn_become">Стать меценатом</string>
-
-    <!-- Soundscape Titles & Descriptions -->
-    <string name="sound_silence">Тишина галереи</string>
-    <string name="sound_silence_desc">Чистое визуальное созерцание</string>
-    <string name="sound_rain">Дождь по стеклянной крыше</string>
-    <string name="sound_rain_desc">Нежный шум дождя под куполом музея</string>
-    <string name="sound_waves">Морской бриз</string>
-    <string name="sound_waves_desc">Мягкие ритмичные прибрежные волны</string>
-    <string name="sound_cafe">Внутренний дворик</string>
-    <string name="sound_cafe_desc">Вечерний ветерок в музейном саду</string>
+    <string name="sound_mute">Без звука</string>
+    <string name="sound_mute_desc">Тихая музейная атмосфера</string>
+    <string name="sound_museum_hall">Музейный зал</string>
+    <string name="sound_museum_hall_desc">Тихое эхо величественного зала искусств</string>
+    <string name="sound_rain">Дождь по стеклу</string>
+    <string name="sound_rain_desc">Мягкие капли дождя по стеклянному куполу</string>
+    <string name="sound_piano">Фортепиано в галерее</string>
+    <string name="sound_piano_desc">Нежные классические фоновые мелодии</string>
+    <string name="sound_hearth">Тёплый камин</string>
+    <string name="sound_hearth_desc">Уютное потрескивание музейного камина</string>
+    <string name="sound_ocean">Прибрежная галерея</string>
+    <string name="sound_ocean_desc">Спокойные волны и мягкий морской бриз</string>
+    <string name="shake_card_title">Жест встряхивания</string>
+    <string name="shake_card_subtitle">Встряхните устройство для действия</string>
+    <string name="shake_sensitivity_label">Чувствительность: %1$s</string>
+    <string name="shake_tier_high">Высокая</string>
+    <string name="shake_tier_high_desc">Срабатывает от лёгкого взмаха запястья</string>
+    <string name="shake_tier_standard">Стандартная</string>
+    <string name="shake_tier_standard_desc">Уверенное встряхивание рукой</string>
+    <string name="shake_tier_low">Низкая</string>
+    <string name="shake_tier_low_desc">Сильное встряхивание (защита от случайных срабатываний)</string>
+    <string name="shake_preset_gentle">Мягко (1.8g)</string>
+    <string name="shake_preset_normal">Обычно (2.5g)</string>
+    <string name="shake_preset_firm">Сильно (3.5g)</string>
+    <string name="rating_dialog_title">Нравится %1$s?</string>
+    <string name="rating_dialog_message">Вам нравится приложение?</string>
+    <string name="rating_dialog_positive">Да, очень нравится!</string>
+    <string name="rating_dialog_negative">Нужна доработка</string>
 </resources>

@@ -1,31 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ArtGallery TV</string>
-    
-    <!-- Splash & Brand -->
+    <string name="brand_title_upper">ARTGALLERY TV</string>
+    <string name="brand_badge_met">MET</string>
     <string name="splash_museum_title">THE METROPOLITAN MUSEUM OF ART</string>
-    <string name="splash_tagline">4K CC0公共领域艺术杰作 • 沉浸式环境壁纸与屏保</string>
-    <string name="splash_loading">正在打开精选艺术画廊…</string>
+    <string name="splash_tagline">4K CC0 开放获取名作 • 氛围艺术画框</string>
+    <string name="splash_loading">正在策展实时藏品…</string>
+    <string name="splash_emblem_desc">ArtGallery TV 徽标</string>
     <string name="kiosk_brand_subtitle">大都会艺术博物馆 • CC0 4K</string>
-
-    <!-- Navigation & Playback Controls -->
     <string name="control_prev">上一幅作品</string>
     <string name="control_next">下一幅作品</string>
     <string name="control_play">播放幻灯片</string>
     <string name="control_pause">暂停幻灯片</string>
+    <string name="control_shuffle">随机切换名作</string>
     <string name="control_browse">浏览画廊</string>
     <string name="control_settings">设置</string>
     <string name="control_desk_stand">桌面与底座模式</string>
     <string name="control_soundscapes">环境原声声景</string>
     <string name="control_departments">部门与艺术流派</string>
-
-    <!-- Placard & Details -->
+    <string name="tv_remote_hint">◄ ► 切换 • OK 播放/暂停 • ▲ 展签 • ▼ 设置</string>
+    <string name="feedback_shuffled">已随机切换名作</string>
+    <string name="feedback_resumed">幻灯片已继续</string>
+    <string name="feedback_paused">幻灯片已暂停</string>
+    <string name="feedback_fav_added">已保存至私人画廊</string>
+    <string name="feedback_fav_removed">已从私人画廊移除</string>
+    <string name="feedback_audio">音频：%1$s</string>
+    <string name="feedback_desk_stand_on">桌面时钟已开启</string>
+    <string name="feedback_desk_stand_off">桌面模式已关闭</string>
+    <string name="canvas_loading_title">正在加载大都会博物馆藏品</string>
+    <string name="canvas_loading_desc">正在从大都会艺术博物馆开放获取 API 实时获取公有领域名作…</string>
+    <string name="canvas_empty_favorites_title">您的私人画廊为空</string>
+    <string name="canvas_empty_favorites_desc">浏览时将喜欢的名作标记为收藏，即可打造您的个人博物馆。</string>
+    <string name="canvas_explore_met">探索大都会藏品</string>
+    <string name="canvas_empty_title">未加载艺术作品</string>
+    <string name="canvas_empty_desc">请连接网络，从大都会艺术博物馆开放获取 API 加载公有领域艺术作品。</string>
+    <string name="canvas_retry_connection">重试连接</string>
+    <string name="canvas_categories_btn">分类</string>
     <string name="placard_fav_add">添加至收藏</string>
     <string name="placard_fav_remove">从收藏中移除</string>
     <string name="placard_details">作品详情</string>
     <string name="met_accession">馆藏编号: %1$s</string>
     <string name="loading_category">正在从大都会博物馆获取 %1$s…</string>
-
-    <!-- Details Modal -->
+    <string name="artwork_untitled">无题</string>
+    <string name="meta_classification">分类：%1$s</string>
+    <string name="meta_dynasty">朝代：%1$s</string>
+    <string name="meta_reign">年号：%1$s</string>
+    <string name="meta_on_view_gallery">正于大都会博物馆 %1$s 号展厅展出</string>
     <string name="details_title">馆藏策展记录</string>
     <string name="details_close">关闭详情</string>
     <string name="details_label_date">创作年代</string>
@@ -38,8 +58,6 @@
     <string name="details_curatorial_overview">策展人专述</string>
     <string name="details_saved_private">已保存至私人画廊</string>
     <string name="details_add_private">添加至私人画廊</string>
-
-    <!-- Category / Department Dialog -->
     <string name="category_dialog_title">馆藏部门与艺术流派</string>
     <string name="category_dialog_subtitle">根据大都会艺术博物馆馆藏筛选幻灯片</string>
     <string name="category_close">关闭选择界面</string>
@@ -52,16 +70,32 @@
     <string name="category_badge_department">博物馆部门</string>
     <string name="category_badge_favorites">私人收藏</string>
     <string name="category_badge_collection">全部藏品</string>
-
-    <!-- Gallery Catalog Browser -->
+    <string name="cat_all_title">全部名作</string>
+    <string name="cat_all_desc">来自大都会博物馆开放获取 API 各展馆的实时精选</string>
+    <string name="cat_favorites_title">私人画廊</string>
+    <string name="cat_favorites_desc">保存在本地设备上的个人收藏作品集</string>
+    <string name="cat_impressionism_title">印象派</string>
+    <string name="cat_impressionism_desc">在大都会博物馆藏品中实时检索印象派作品</string>
+    <string name="cat_post_impressionism_title">后印象派</string>
+    <string name="cat_post_impressionism_desc">在大都会博物馆藏品中实时检索后印象派作品</string>
+    <string name="cat_renaissance_title">文艺复兴</string>
+    <string name="cat_renaissance_desc">在大都会博物馆藏品中实时检索文艺复兴作品</string>
+    <string name="cat_dutch_title">荷兰黄金时代</string>
+    <string name="cat_dutch_desc">在大都会博物馆藏品中实时检索荷兰黄金时代作品</string>
+    <string name="cat_baroque_title">巴洛克</string>
+    <string name="cat_baroque_desc">在大都会博物馆藏品中实时检索巴洛克作品</string>
+    <string name="cat_ukiyoe_title">日本浮世绘</string>
+    <string name="cat_ukiyoe_desc">在大都会博物馆藏品中实时检索木版画作品</string>
+    <string name="cat_met_department_desc">大都会艺术博物馆官方展部 (#%1$d)</string>
     <string name="browser_title">大都会艺术博物馆目录</string>
     <string name="browser_subtitle">浏览CC0公有领域艺术瑰宝（共 %1$d 幅）</string>
     <string name="browser_close">关闭目录</string>
     <string name="browser_search_placeholder">搜索作品名称或艺术家…</string>
     <string name="browser_search_desc">搜索</string>
+    <string name="browser_clear_search">清除搜索</string>
     <string name="browser_empty">未找到包含 \"%1$s\" 的艺术品</string>
-
-    <!-- Settings Drawer -->
+    <string name="browser_empty_collection">该藏品集中暂无作品</string>
+    <string name="browser_favorite_desc">收藏</string>
     <string name="settings_title">画框与展示设置</string>
     <string name="settings_subtitle">定制 Android TV 与桌面端视觉体验</string>
     <string name="settings_close">关闭设置</string>
@@ -73,30 +107,26 @@
     <string name="settings_interval_3m">3 分钟</string>
     <string name="settings_interval_5m">5 分钟</string>
     <string name="settings_interval_10m">10 分钟</string>
-
     <string name="settings_autohide_title">展签标牌自动隐藏</string>
-    <string name="settings_autohide_desc">5 秒后自动隐藏展签卡片</string>
+    <string name="settings_autohide_desc">12 秒后自动隐藏博物馆展签</string>
     <string name="settings_autohide_sub">轻触屏幕或按遥控器按键重新呼出</string>
-
     <string name="settings_kenburns_title">肯·伯恩斯慢速缩放动效</string>
     <string name="settings_kenburns_desc">高清名画细节舒缓平移与景深微动</string>
-
+    <string name="settings_frame_matte_title">博物馆装裱画框</string>
+    <string name="settings_frame_matte_desc">以金箔画框与温润象牙白卡纸装裱画作</string>
+    <string name="settings_shake_title">摇一摇随机换画</string>
+    <string name="settings_shake_desc">轻摇手机或平板即可随机发现一幅世界名作</string>
     <string name="settings_clock_title">床头底座时钟叠层</string>
     <string name="settings_clock_desc">在桌面支架显示典雅数字时钟与日期</string>
-
     <string name="settings_backlight_title">画作环境流光背光</string>
     <string name="settings_backlight_desc">根据名画核心色彩投射柔和氛围光晕</string>
     <string name="settings_glow_intensity">氛围光晕强度</string>
     <string name="settings_glow_subtle">柔和 (35%)</string>
     <string name="settings_glow_balanced">均衡 (65%)</string>
     <string name="settings_glow_vivid">明亮 (100%)</string>
-
     <string name="settings_soundscapes_title">环境原声声景</string>
-
     <string name="settings_daydream_title">Android TV Daydream 屏保联动</string>
     <string name="settings_daydream_desc">将 ArtGallery TV 设置为电视默认系统屏保：\n进入电视设置 → 设备偏好设置 → 屏幕保护程序 → 选择 \'ArtGallery TV\'。</string>
-
-    <!-- Patronage & Donation Support -->
     <string name="patron_header_title">艺术赞助与支持</string>
     <string name="patron_header_subtitle">支持无广告、纯净的公共艺术杰作</string>
     <string name="patron_close">关闭</string>
@@ -104,46 +134,45 @@
     <string name="patron_thank_you">衷心感谢您的慷慨赞助！正是由于艺术爱好者的支持，ArtGallery TV 始终保持 100% 无广告体验。</string>
     <string name="patron_value_statement">ArtGallery TV 将世界级公有领域杰作直呈您的客厅与桌面，无广告侵扰、无数据追踪。</string>
     <string name="patron_google_play_tiers">Google Play 内购档位（单次赞助）</string>
-    <string name="patron_tier_apprentice">画廊见习生</string>
-    <string name="patron_tier_supporter">艺术拥趸</string>
-    <string name="patron_tier_connoisseur">鉴赏大师</string>
-    <string name="patron_tier_benefactor">博物馆赞助贵宾</string>
     <string name="patron_btn_become">通过 Google Play 赞助（%1$s）</string>
-    <string name="patron_success_toast">赞助确认成功！感谢您对艺术事业的支持。</string>
-    <string name="patron_success_msg">感谢！您已获得活跃赞助人标识（%1$s）。</string>
-
-    <string name="patron_alt_channels">其他支持渠道</string>
-    <string name="patron_paypal_show">PayPal 与二维码</string>
-    <string name="patron_paypal_hide">隐藏 PayPal</string>
-    <string name="patron_kofi_btn">在 Ko-fi 上赞助</string>
-    <string name="patron_paypal_title">直接通过 PayPal 转账</string>
-    <string name="patron_paypal_scan_prompt">使用手机扫描二维码或通过直链访问：</string>
-    <string name="patron_copy_link">复制链接</string>
-    <string name="patron_open_web">打开网页</string>
-    <string name="patron_toast_paypal_copied">PayPal 链接已复制至剪贴板！</string>
-    <string name="patron_toast_kofi_copied">链接已复制至剪贴板：%1$s</string>
-    <string name="patron_privacy_note">隐私保证：100% 支持离线、零用户数据追踪。</string>
-
-    <!-- Milestone Banner -->
+    <string name="patron_btn_become_plain">通过 Google Play 成为赞助人</string>
+    <string name="patron_billing_unavailable">当前设备或商店会话暂不可用 Google Play 结算选项。请登录 Google Play 商店查看实时赞助档位。</string>
+    <string name="patron_privacy_note">隐私保障：零用户数据追踪。所有 CC0 艺术作品均来自大都会艺术博物馆开放获取 API。</string>
     <string name="milestone_banner_text">沉醉于艺术？支持我们保持纯净无广告</string>
     <string name="milestone_banner_support">支持我们</string>
     <string name="milestone_banner_dismiss">忽略</string>
-
-    <!-- Support Settings Card -->
     <string name="settings_patron_title">支持 ARTGALLERY TV</string>
     <string name="settings_patron_active_title">尊享艺术赞助人</string>
     <string name="settings_patron_active_desc">感谢您的慷慨赞助！您的善举确保 ArtGallery TV 保持完全免费与无广告。</string>
     <string name="settings_patron_normal_desc">ArtGallery TV 是一款开放纯粹、无广告的艺术画框。如果您喜欢这些名作，欢迎考虑成为赞助人。</string>
     <string name="settings_patron_btn_options">赞助选项</string>
     <string name="settings_patron_btn_become">成为赞助人</string>
-
-    <!-- Soundscape Titles & Descriptions -->
-    <string name="sound_silence">静谧展厅</string>
-    <string name="sound_silence_desc">纯粹视觉沉思</string>
-    <string name="sound_rain">天窗雨霖</string>
-    <string name="sound_rain_desc">玻璃穹顶上的柔和细雨</string>
-    <string name="sound_waves">海风拂岸</string>
-    <string name="sound_waves_desc">海岸潮声韵律</string>
-    <string name="sound_cafe">庭院花园</string>
-    <string name="sound_cafe_desc">暮色庭院里的微风细语</string>
+    <string name="sound_mute">静音</string>
+    <string name="sound_mute_desc">静谧的博物馆氛围</string>
+    <string name="sound_museum_hall">博物馆大厅</string>
+    <string name="sound_museum_hall_desc">宏伟艺术殿堂的轻柔回响</string>
+    <string name="sound_rain">天窗细雨</string>
+    <string name="sound_rain_desc">雨滴轻落玻璃穹顶的声音</string>
+    <string name="sound_piano">画廊钢琴</string>
+    <string name="sound_piano_desc">舒缓柔和的古典氛围旋律</string>
+    <string name="sound_hearth">温暖壁炉</string>
+    <string name="sound_hearth_desc">博物馆壁炉温馨的柴火噼啪声</string>
+    <string name="sound_ocean">海滨画廊</string>
+    <string name="sound_ocean_desc">平静海浪与轻柔海风</string>
+    <string name="shake_card_title">摇一摇手势</string>
+    <string name="shake_card_subtitle">摇动设备以触发操作</string>
+    <string name="shake_sensitivity_label">灵敏度：%1$s</string>
+    <string name="shake_tier_high">高</string>
+    <string name="shake_tier_high_desc">轻甩手腕即可触发</string>
+    <string name="shake_tier_standard">标准</string>
+    <string name="shake_tier_standard_desc">有意识地摇动设备</string>
+    <string name="shake_tier_low">低</string>
+    <string name="shake_tier_low_desc">用力摇动（防止口袋误触）</string>
+    <string name="shake_preset_gentle">轻柔 (1.8g)</string>
+    <string name="shake_preset_normal">标准 (2.5g)</string>
+    <string name="shake_preset_firm">有力 (3.5g)</string>
+    <string name="rating_dialog_title">喜欢 %1$s 吗？</string>
+    <string name="rating_dialog_message">您觉得这款应用目前好用吗？</string>
+    <string name="rating_dialog_positive">是的，非常喜欢！</string>
+    <string name="rating_dialog_negative">还需改进</string>
 </resources>

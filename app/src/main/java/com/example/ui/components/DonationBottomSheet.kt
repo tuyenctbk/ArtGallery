@@ -43,12 +43,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.billingclient.api.ProductDetails
+import com.example.R
 import com.example.ui.theme.ChampagneGold
 import com.example.ui.theme.DarkBorder
 import com.example.ui.theme.DarkObsidian
@@ -86,7 +88,6 @@ fun DonationBottomSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
-            // Header Section
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -103,7 +104,7 @@ fun DonationBottomSheet(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Favorite,
-                            contentDescription = "Donation",
+                            contentDescription = stringResource(R.string.settings_patron_title),
                             tint = ChampagneGold,
                             modifier = Modifier.size(22.dp)
                         )
@@ -111,7 +112,7 @@ fun DonationBottomSheet(
                     Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
-                            text = "SUPPORT ARTGALLERY TV",
+                            text = stringResource(R.string.settings_patron_title),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Serif
@@ -119,7 +120,7 @@ fun DonationBottomSheet(
                             color = ChampagneGold
                         )
                         Text(
-                            text = "Ad-Free CC0 Museum Quality Masterpieces",
+                            text = stringResource(R.string.patron_header_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MutedSlate
                         )
@@ -134,7 +135,7 @@ fun DonationBottomSheet(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Close Sheet",
+                        contentDescription = stringResource(R.string.patron_close),
                         tint = WarmIvory,
                         modifier = Modifier.size(22.dp)
                     )
@@ -145,7 +146,6 @@ fun DonationBottomSheet(
             HorizontalDivider(color = DarkBorder)
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Active Patron Recognition Card
             if (isPatron) {
                 Box(
                     modifier = Modifier
@@ -159,19 +159,19 @@ fun DonationBottomSheet(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.Star,
-                            contentDescription = "Active Patron",
+                            contentDescription = stringResource(R.string.patron_active_badge, patronTier),
                             tint = ChampagneGold,
                             modifier = Modifier.size(28.dp)
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "Active Museum Patron ($patronTier)",
+                                text = stringResource(R.string.patron_active_badge, patronTier),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = ChampagneGold
                             )
                             Text(
-                                text = "Thank you for supporting public domain arts! You keep ArtGallery TV 100% ad-free.",
+                                text = stringResource(R.string.patron_thank_you),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = WarmIvory
                             )
@@ -181,9 +181,8 @@ fun DonationBottomSheet(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            // Subtitle Description
             Text(
-                text = "ArtGallery TV brings world-renowned CC0 masterpieces to smart TVs and desktop frames without ads or tracking. Voluntary patronage via Google Play Billing funds 4K image optimization and gallery updates.",
+                text = stringResource(R.string.patron_value_statement),
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                 color = WarmIvory,
                 lineHeight = 19.sp
@@ -191,9 +190,8 @@ fun DonationBottomSheet(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // In-App Purchase Tiers
             Text(
-                text = "Google Play In-App Tiers",
+                text = stringResource(R.string.patron_google_play_tiers),
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                 color = ChampagneGold
             )
@@ -259,9 +257,7 @@ fun DonationBottomSheet(
                 val selectedPrice = selectedProduct.oneTimePurchaseOfferDetails?.formattedPrice ?: ""
 
                 Button(
-                    onClick = {
-                        onLaunchBilling(selectedProduct.productId)
-                    },
+                    onClick = { onLaunchBilling(selectedProduct.productId) },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ChampagneGold,
                         contentColor = DarkObsidian
@@ -280,9 +276,9 @@ fun DonationBottomSheet(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = if (selectedPrice.isNotEmpty()) {
-                            "Donate with Google Play ($selectedPrice)"
+                            stringResource(R.string.patron_btn_become, selectedPrice)
                         } else {
-                            "Donate with Google Play"
+                            stringResource(R.string.patron_btn_become_plain)
                         },
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold)
                     )
@@ -298,7 +294,7 @@ fun DonationBottomSheet(
                         .testTag("billing_unavailable_card")
                 ) {
                     Text(
-                        text = "Google Play Billing tiers are currently unavailable on this device or store session. Sign in to Google Play Store to view live patronage options.",
+                        text = stringResource(R.string.patron_billing_unavailable),
                         style = MaterialTheme.typography.bodySmall,
                         color = MutedSlate,
                         textAlign = TextAlign.Center,
@@ -309,9 +305,8 @@ fun DonationBottomSheet(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // Footer Note
             Text(
-                text = "Privacy Guarantee: Zero User Tracking. All CC0 art is provided via The Metropolitan Museum of Art Open Access API.",
+                text = stringResource(R.string.patron_privacy_note),
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                 color = MutedSlate,
                 textAlign = TextAlign.Center,

@@ -1,31 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ArtGallery TV</string>
-    
-    <!-- Splash & Brand -->
+    <string name="brand_title_upper">ARTGALLERY TV</string>
+    <string name="brand_badge_met">MET</string>
     <string name="splash_museum_title">THE METROPOLITAN MUSEUM OF ART</string>
-    <string name="splash_tagline">تحف فنية عامة 4K CC0 • شاشة توقف هادئة للتلفاز والمكتب</string>
-    <string name="splash_loading">جارٍ فتح المعرض المختار…</string>
+    <string name="splash_tagline">روائع 4K مفتوحة الوصول CC0 • إطار فني محيطي</string>
+    <string name="splash_loading">جارٍ تنسيق المجموعة المباشرة…</string>
+    <string name="splash_emblem_desc">شعار ArtGallery TV</string>
     <string name="kiosk_brand_subtitle">متحف المتروبوليتان • CC0 4K</string>
-
-    <!-- Navigation & Playback Controls -->
     <string name="control_prev">العمل السابق</string>
     <string name="control_next">العمل التالي</string>
     <string name="control_play">تشغيل العرض</string>
     <string name="control_pause">إيقاف مؤقت</string>
+    <string name="control_shuffle">تبديل عشوائي للتحفة</string>
     <string name="control_browse">استعراض المعرض</string>
     <string name="control_settings">الإعدادات</string>
     <string name="control_desk_stand">وضع الحامل المكتبي</string>
     <string name="control_soundscapes">المؤثرات الصوتية الطبيعية</string>
     <string name="control_departments">الأقسام والحركات الفنية</string>
-
-    <!-- Placard & Details -->
+    <string name="tv_remote_hint">◄ ► تصفح • OK تشغيل/إيقاف • ▲ المعلومات • ▼ الإعدادات</string>
+    <string name="feedback_shuffled">تم اختيار تحفة عشوائية</string>
+    <string name="feedback_resumed">تم استئناف العرض</string>
+    <string name="feedback_paused">تم إيقاف العرض مؤقتاً</string>
+    <string name="feedback_fav_added">تم الحفظ في المعرض الخاص</string>
+    <string name="feedback_fav_removed">تمت الإزالة من المعرض الخاص</string>
+    <string name="feedback_audio">الصوت: %1$s</string>
+    <string name="feedback_desk_stand_on">تم تفعيل ساعة المكتب</string>
+    <string name="feedback_desk_stand_off">تم إيقاف وضع المكتب</string>
+    <string name="canvas_loading_title">جارٍ تحميل مجموعة متحف المتروبوليتان</string>
+    <string name="canvas_loading_desc">جاري جلب روائع الملكية العامة مباشرة من واجهة برمجة متحف المتروبوليتان…</string>
+    <string name="canvas_empty_favorites_title">معرضك الخاص فارغ</string>
+    <string name="canvas_empty_favorites_desc">أضف الروائع إلى المفضلة أثناء التصفح لتكوين مجموعتك الفنية الخاصة.</string>
+    <string name="canvas_explore_met">استكشف مجموعة المتروبوليتان</string>
+    <string name="canvas_empty_title">لم يتم تحميل أي أعمال فنية</string>
+    <string name="canvas_empty_desc">اتصل بالإنترنت لتحميل أعمال الملكية العامة المباشرة من واجهة متحف المتروبوليتان.</string>
+    <string name="canvas_retry_connection">إعادة المحاولة</string>
+    <string name="canvas_categories_btn">الفئات</string>
     <string name="placard_fav_add">إضافة إلى المفضلة</string>
     <string name="placard_fav_remove">إزالة من المفضلة</string>
     <string name="placard_details">تفاصيل العمل الفني</string>
     <string name="met_accession">رقم الحفظ: %1$s</string>
     <string name="loading_category">جارٍ تحميل %1$s من متحف المتروبوليتان…</string>
-
-    <!-- Details Modal -->
+    <string name="artwork_untitled">بدون عنوان</string>
+    <string name="meta_classification">التصنيف: %1$s</string>
+    <string name="meta_dynasty">السلالة: %1$s</string>
+    <string name="meta_reign">العهد: %1$s</string>
+    <string name="meta_on_view_gallery">معروض في متحف المتروبوليتان بقاعة %1$s</string>
     <string name="details_title">السجل التوثيقي للعمل</string>
     <string name="details_close">إغلاق التفاصيل</string>
     <string name="details_label_date">التاريخ</string>
@@ -38,8 +58,6 @@
     <string name="details_curatorial_overview">نظرة نقدية وتاريخية</string>
     <string name="details_saved_private">محفوظ في المعرض الخاص</string>
     <string name="details_add_private">إضافة إلى المعرض الخاص</string>
-
-    <!-- Category / Department Dialog -->
     <string name="category_dialog_title">الأقسام والحركات الفنية</string>
     <string name="category_dialog_subtitle">تصفية العرض حسب مجموعات متحف المتروبوليتان</string>
     <string name="category_close">إغلاق شاشة الاختيار</string>
@@ -52,16 +70,32 @@
     <string name="category_badge_department">قسم بالمتحف</string>
     <string name="category_badge_favorites">معرض خاص</string>
     <string name="category_badge_collection">المجموعة كاملة</string>
-
-    <!-- Gallery Catalog Browser -->
+    <string name="cat_all_title">جميع الروائع</string>
+    <string name="cat_all_desc">أبرز الأعمال المباشرة عبر جميع الأقسام من واجهة متحف المتروبوليتان</string>
+    <string name="cat_favorites_title">المعرض الخاص</string>
+    <string name="cat_favorites_desc">مجموعتك المحفوظة محلياً من الأعمال الفنية المفضلة</string>
+    <string name="cat_impressionism_title">الانطباعية</string>
+    <string name="cat_impressionism_desc">بحث مباشر عن الأعمال الانطباعية في مجموعة متحف المتروبوليتان</string>
+    <string name="cat_post_impressionism_title">ما بعد الانطباعية</string>
+    <string name="cat_post_impressionism_desc">بحث مباشر عن أعمال ما بعد الانطباعية في مجموعة متحف المتروبوليتان</string>
+    <string name="cat_renaissance_title">عصر النهضة</string>
+    <string name="cat_renaissance_desc">بحث مباشر عن أعمال عصر النهضة في مجموعة متحف المتروبوليتان</string>
+    <string name="cat_dutch_title">العصر الذهبي الهولندي</string>
+    <string name="cat_dutch_desc">بحث مباشر عن أعمال العصر الذهبي الهولندي في مجموعة متحف المتروبوليتان</string>
+    <string name="cat_baroque_title">الباروك</string>
+    <string name="cat_baroque_desc">بحث مباشر عن أعمال الباروك في مجموعة متحف المتروبوليتان</string>
+    <string name="cat_ukiyoe_title">أوكييو-إه اليابانية</string>
+    <string name="cat_ukiyoe_desc">بحث مباشر عن المطبوعات الخشبية في مجموعة متحف المتروبوليتان</string>
+    <string name="cat_met_department_desc">قسم رسمي في متحف المتروبوليتان للفنون (#%1$d)</string>
     <string name="browser_title">دليل متحف المتروبوليتان للفنون</string>
     <string name="browser_subtitle">تصفح روائع الملكية العامة CC0 (%1$d عملاً فنياً)</string>
     <string name="browser_close">إغلاق الدليل</string>
     <string name="browser_search_placeholder">البحث عن عنوان العمل أو الفنان…</string>
     <string name="browser_search_desc">بحث</string>
+    <string name="browser_clear_search">مسح البحث</string>
     <string name="browser_empty">لم يتم العثور على أعمال مطابقة لـ \"%1$s\"</string>
-
-    <!-- Settings Drawer -->
+    <string name="browser_empty_collection">لا توجد أعمال فنية في هذه المجموعة بعد</string>
+    <string name="browser_favorite_desc">المفضلة</string>
     <string name="settings_title">إعدادات الإطار وشاشة العرض</string>
     <string name="settings_subtitle">تخصيص تجربة التلفاز والحامل المكتبي</string>
     <string name="settings_close">إغلاق الإعدادات</string>
@@ -73,30 +107,26 @@
     <string name="settings_interval_3m">3 دقائق</string>
     <string name="settings_interval_5m">5 دقائق</string>
     <string name="settings_interval_10m">10 دقائق</string>
-
     <string name="settings_autohide_title">الإخفاء التلقائي لبطاقة اللوحة</string>
-    <string name="settings_autohide_desc">إخفاء بطاقة العمل تلقائياً بعد 5 ثوانٍ</string>
+    <string name="settings_autohide_desc">إخفاء بطاقة اللوحة تلقائياً بعد 12 ثانية</string>
     <string name="settings_autohide_sub">المس الشاشة أو اضغط أي زر بجهاز التحكم لإظهارها</string>
-
     <string name="settings_kenburns_title">تأثير كين بيرنز (تقريب بطيء)</string>
     <string name="settings_kenburns_desc">تحريك انسيابي وتقريب فني هادئ على تفاصيل اللوحات</string>
-
+    <string name="settings_frame_matte_title">إطار المتحف المذهب</string>
+    <string name="settings_frame_matte_desc">يحيط باللوحة بإطار ذهبي وحاشية عاجية دافئة</string>
+    <string name="settings_shake_title">هز الجهاز لتبديل اللوحة</string>
+    <string name="settings_shake_desc">هز الهاتف أو الجهاز اللوحي برفق لاكتشاف تحفة عشوائية</string>
     <string name="settings_clock_title">عرض الساعة على المكتب</string>
     <string name="settings_clock_desc">عرض ساعة رقمية أنيقة مع التاريخ أثناء التثبيت على الحامل</string>
-
     <string name="settings_backlight_title">الإضاءة المحيطية الخلفية</string>
     <string name="settings_backlight_desc">تحليل ألوان اللوحة ونشر توهج هادئ في الغرفة</string>
     <string name="settings_glow_intensity">شدة التوهج الضوئي</string>
     <string name="settings_glow_subtle">خافت (35%)</string>
     <string name="settings_glow_balanced">متوازن (65%)</string>
     <string name="settings_glow_vivid">واضح (100%)</string>
-
     <string name="settings_soundscapes_title">المؤثرات الصوتية الطبيعية</string>
-
     <string name="settings_daydream_title">الاندماج مع شاشة توقف Android TV</string>
     <string name="settings_daydream_desc">لتعيين ArtGallery TV كشاشة توقف افتراضية:\nاذهب إلى إعدادات التلفاز ← تفضيلات الجهاز ← شاشة التوقف ← اختر \'ArtGallery TV\'.</string>
-
-    <!-- Patronage & Donation Support -->
     <string name="patron_header_title">رعاية المتحف والفنون</string>
     <string name="patron_header_subtitle">ادعم استمرار عرض الروائع بدون إعلانات</string>
     <string name="patron_close">إغلاق</string>
@@ -104,46 +134,45 @@
     <string name="patron_thank_you">شكراً جزيلاً لدعمكم الكريم! يستمر ArtGallery TV خاوياً تماماً من الإعلانات بفضل عشاق الفن مثلكم.</string>
     <string name="patron_value_statement">يقدم ArtGallery TV روائع الفن العالمي في صالونكم ومكتبكم دون إعلانات أو تتبع للبيانات الشخصية.</string>
     <string name="patron_google_play_tiers">فئات دعم Google Play (دفعة لمرة واحدة)</string>
-    <string name="patron_tier_apprentice">مبتدئ المعرض</string>
-    <string name="patron_tier_supporter">محب الفنون</string>
-    <string name="patron_tier_connoisseur">خبير التذوق الفني</string>
-    <string name="patron_tier_benefactor">راعي المتحف الفخري</string>
     <string name="patron_btn_become">كن راعياً عبر Google Play (%1$s)</string>
-    <string name="patron_success_toast">تم تأكيد الرعاية بنجاح! شكراً لدعمك الفنون الجميلة.</string>
-    <string name="patron_success_msg">شكراً لك! تم تسجيلك كراعٍ معتمد للمتحف (%1$s).</string>
-
-    <string name="patron_alt_channels">طرق دعم بديلة</string>
-    <string name="patron_paypal_show">PayPal ورمز الاستجابة</string>
-    <string name="patron_paypal_hide">إخفاء PayPal</string>
-    <string name="patron_kofi_btn">دعم عبر Ko-fi</string>
-    <string name="patron_paypal_title">تحويل مباشر عبر PayPal</string>
-    <string name="patron_paypal_scan_prompt">امسح الرمز بهاتفك أو افتح الرابط المباشر:</string>
-    <string name="patron_copy_link">نسخ الرابط</string>
-    <string name="patron_open_web">فتح الموقع</string>
-    <string name="patron_toast_paypal_copied">تم نسخ رابط PayPal إلى الحافظة!</string>
-    <string name="patron_toast_kofi_copied">تم نسخ الرابط إلى الحافظة: %1$s</string>
-    <string name="patron_privacy_note">ضمان الخصوصية: يعمل بنسبة 100% دون اتصال بالإنترنت ودون جمع لأي بيانات شخصية.</string>
-
-    <!-- Milestone Banner -->
+    <string name="patron_btn_become_plain">كن راعياً عبر Google Play</string>
+    <string name="patron_billing_unavailable">فئات فوترة Google Play غير متوفرة حالياً على هذا الجهاز. سجّل الدخول إلى متجر Google Play لعرض خيارات الرعاية المباشرة.</string>
+    <string name="patron_privacy_note">ضمان الخصوصية: لا يوجد أي تتبع لبيانات المستخدم. جميع الأعمال الفنية من واجهة متحف المتروبوليتان المفتوحة.</string>
     <string name="milestone_banner_text">هل تستمتع باللوحات؟ ساعدنا في الحفاظ عليها بلا إعلانات</string>
     <string name="milestone_banner_support">دعم</string>
     <string name="milestone_banner_dismiss">تخطي</string>
-
-    <!-- Support Settings Card -->
     <string name="settings_patron_title">دعم ARTGALLERY TV</string>
     <string name="settings_patron_active_title">راعٍ نشط لمعرض الفنون</string>
     <string name="settings_patron_active_desc">شكراً لمساهمتكم القيمة! بفضلكم يظل المعرض متاحاً بالمجان ومجرداً من الإعلانات.</string>
     <string name="settings_patron_normal_desc">ArtGallery TV إطار فني مفتوح ومحافظ على الخصوصية. نتشرف بدعمكم إن راقت لكم اللوحات.</string>
     <string name="settings_patron_btn_options">خيارات الرعاية</string>
     <string name="settings_patron_btn_become">الانضمام للرعاة</string>
-
-    <!-- Soundscape Titles & Descriptions -->
-    <string name="sound_silence">صالة هادئة</string>
-    <string name="sound_silence_desc">تأمل بصري خالص في سكون</string>
+    <string name="sound_mute">كتم الصوت</string>
+    <string name="sound_mute_desc">أجواء متحف هادئة صامتة</string>
+    <string name="sound_museum_hall">قاعة المتحف</string>
+    <string name="sound_museum_hall_desc">صدى هادئ لقاعة فنون كبرى</string>
     <string name="sound_rain">مطر على القبة الزجاجية</string>
-    <string name="sound_rain_desc">قطرات رذاذ رقيقة فوق قبة المتحف</string>
-    <string name="sound_waves">نسيم المحيط</string>
-    <string name="sound_waves_desc">أمواج هادئة ذات إيقاع مريح</string>
-    <string name="sound_cafe">حديقة الفناء</string>
-    <string name="sound_cafe_desc">نسمات المساء العليلة في فناء المتحف</string>
+    <string name="sound_rain_desc">قطرات مطر لطيفة على السقف الزجاجي</string>
+    <string name="sound_piano">بيانو المعرض</string>
+    <string name="sound_piano_desc">ألحان كلاسيكية هادئة ومحيطية</string>
+    <string name="sound_hearth">مدفأة دافئة</string>
+    <string name="sound_hearth_desc">طقطقة دافئة لمدفأة المتحف</string>
+    <string name="sound_ocean">معرض ساحلي</string>
+    <string name="sound_ocean_desc">أمواج هادئة ونسيم ساحلي لطيف</string>
+    <string name="shake_card_title">إيماءة الاهتزاز</string>
+    <string name="shake_card_subtitle">هز الجهاز لتنفيذ الإجراء</string>
+    <string name="shake_sensitivity_label">الحساسية: %1$s</string>
+    <string name="shake_tier_high">عالية</string>
+    <string name="shake_tier_high_desc">تستجيب بحركة خفيفة للمعصم</string>
+    <string name="shake_tier_standard">قياسية</string>
+    <string name="shake_tier_standard_desc">هزة يد مقصودة</string>
+    <string name="shake_tier_low">منخفضة</string>
+    <string name="shake_tier_low_desc">هزة قوية لمنع التشغيل غير المقصود</string>
+    <string name="shake_preset_gentle">خفيف (1.8g)</string>
+    <string name="shake_preset_normal">عادي (2.5g)</string>
+    <string name="shake_preset_firm">قوي (3.5g)</string>
+    <string name="rating_dialog_title">هل تستمتع بـ %1$s؟</string>
+    <string name="rating_dialog_message">هل تجد التطبيق مفيداً حتى الآن؟</string>
+    <string name="rating_dialog_positive">نعم، أحبه كثيراً!</string>
+    <string name="rating_dialog_negative">يحتاج إلى تحسين</string>
 </resources>
