@@ -30,7 +30,7 @@ class MetMuseumRepository(private val context: Context) {
 
     companion object {
         private const val MET_API_BASE = "https://collectionapi.metmuseum.org/public/collection/v1"
-        const val USER_AGENT = "ArtGalleryTV/1.3 (Android; Metropolitan Museum Open Access Client)"
+        const val USER_AGENT = "ArtGalleryTV/1.4 (Android; Metropolitan Museum Open Access Client)"
     }
 
     private val db = ArtGalleryDatabase.getInstance(context)
