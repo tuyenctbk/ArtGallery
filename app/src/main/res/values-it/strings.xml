@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Retroilluminazione ambientale</string>
     <string name="settings_backlight_desc">Diffonde una luce soffusa ispirata ai colori dell\'opera</string>
     <string name="settings_glow_intensity">Intensità della luminosità</string>
-    <string name="settings_glow_subtle">Delicata (35%)</string>
-    <string name="settings_glow_balanced">Bilanciata (65%)</string>
-    <string name="settings_glow_vivid">Vivace (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Delicata (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Bilanciata (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Vivace (100%)</string>
     <string name="settings_soundscapes_title">Paesaggi sonori ambientali</string>
     <string name="settings_daydream_title">Salvaschermo Android TV Daydream</string>
     <string name="settings_daydream_desc">Per impostare ArtGallery TV come salvaschermo predefinito:\nVai su Impostazioni Android TV → Preferenze del dispositivo → Salvaschermo → Seleziona \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Sostieni capolavori CC0 senza pubblicità</string>
     <string name="patron_close">Chiudi</string>
     <string name="patron_active_badge">Mecenate attivo del museo (%1$s)</string>
-    <string name="patron_thank_you">Grazie per il tuo generoso supporto! ArtGallery TV è al 100% senza pubblicità grazie agli amanti dell\'arte come te.</string>
+    <string name="patron_thank_you" formatted="false">Grazie per il tuo generoso supporto! ArtGallery TV è al 100% senza pubblicità grazie agli amanti dell\'arte come te.</string>
     <string name="patron_value_statement">ArtGallery TV porta capolavori d\'arte mondiale di pubblico dominio direttamente a casa tua, senza pubblicità o tracciamento dati.</string>
     <string name="patron_google_play_tiers">Livelli Google Play (Acquisto singolo)</string>
     <string name="patron_btn_become">Diventa mecenate con Google Play (%1$s)</string>

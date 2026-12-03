@@ -2,6 +2,8 @@ package com.example.ui.util
 
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.Color
+import androidx.core.graphics.get
+import androidx.core.graphics.scale
 import com.example.data.model.Artwork
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,9 +19,12 @@ data class AmbientPalette(
 object AmbientLightExtractor {
 
     suspend fun extractFromBitmap(bitmap: Bitmap): AmbientPalette = withContext(Dispatchers.Default) {
+        if (bitmap.isRecycled || bitmap.width <= 0 || bitmap.height <= 0) {
+            return@withContext AmbientPalette()
+        }
         try {
             // Downsample to 24x24 for instant computation
-            val smallBitmap = Bitmap.createScaledBitmap(bitmap, 24, 24, true)
+            val smallBitmap = bitmap.scale(24, 24)
             var redSum = 0L
             var greenSum = 0L
             var blueSum = 0L
@@ -34,7 +39,7 @@ object AmbientLightExtractor {
 
             for (y in 0 until 24) {
                 for (x in 0 until 24) {
-                    val pixel = smallBitmap.getPixel(x, y)
+                    val pixel = smallBitmap[x, y]
                     val r = (pixel shr 16) and 0xFF
                     val g = (pixel shr 8) and 0xFF
                     val b = pixel and 0xFF
@@ -112,8 +117,7 @@ object AmbientLightExtractor {
                 secondaryColor = secondaryColor,
                 glowColor = glowColor
             )
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (_: Exception) {
             AmbientPalette()
         }
     }

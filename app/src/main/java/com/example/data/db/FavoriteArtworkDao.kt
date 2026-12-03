@@ -27,7 +27,7 @@ interface FavoriteArtworkDao {
     @Query("SELECT * FROM cached_artworks WHERE categoryId = :categoryId ORDER BY cachedTimestamp DESC")
     suspend fun getCachedArtworksByCategory(categoryId: String): List<CachedArtworkEntity>
 
-    @Query("SELECT * FROM cached_artworks ORDER BY cachedTimestamp DESC LIMIT 40")
+    @Query("SELECT * FROM cached_artworks GROUP BY id ORDER BY MAX(cachedTimestamp) DESC LIMIT 40")
     suspend fun getAllCachedArtworks(): List<CachedArtworkEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

@@ -16,6 +16,8 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,7 +38,9 @@ class DonationManager(
         val PRODUCT_IDS = listOf(TIER_BRONZE, TIER_SILVER, TIER_GOLD, TIER_PLATINUM)
     }
 
-    private val scope = CoroutineScope(Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    @Volatile
+    private var isDestroyed = false
 
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
@@ -55,7 +59,7 @@ class DonationManager(
     private var retryCount = 0
 
     fun startConnection() {
-        if (billingClient.isReady) return
+        if (isDestroyed || billingClient.isReady) return
 
         billingClient.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(billingResult: BillingResult) {
@@ -182,7 +186,7 @@ class DonationManager(
     }
 
     fun queryExistingPurchases() {
-        if (!billingClient.isReady) return
+        if (isDestroyed || !billingClient.isReady) return
 
         val params = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.INAPP)
@@ -192,8 +196,7 @@ class DonationManager(
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
                 for (purchase in purchases) {
                     if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
-                        val tier = purchase.products.firstOrNull() ?: TIER_BRONZE
-                        onPatronPurchased(tier)
+                        handlePurchase(purchase)
                     }
                 }
             }
@@ -201,6 +204,8 @@ class DonationManager(
     }
 
     fun destroy() {
+        isDestroyed = true
+        scope.cancel()
         if (billingClient.isReady) {
             billingClient.endConnection()
         }

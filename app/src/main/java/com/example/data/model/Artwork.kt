@@ -26,8 +26,8 @@ data class Artwork(
 )
 
 enum class SoundscapeType(
-    @StringRes val displayNameRes: Int,
-    @StringRes val descriptionRes: Int
+    @param:StringRes val displayNameRes: Int,
+    @param:StringRes val descriptionRes: Int
 ) {
     MUTE(R.string.sound_mute, R.string.sound_mute_desc),
     MUSEUM_HALL(R.string.sound_museum_hall, R.string.sound_museum_hall_desc),

@@ -2,6 +2,7 @@ package com.common.engagement
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 
 data class EngagementState(
     val lastPromptTimestamp: Long = 0L,
@@ -108,24 +109,25 @@ class EngagementTrafficController(context: Context) {
     }
 
     fun recordPromptShown(type: PromptType, timestamp: Long = System.currentTimeMillis()) {
-        val editor = prefs.edit().putLong("last_any_prompt_timestamp", timestamp)
-        when (type) {
-            PromptType.RATE_APP -> {
-                editor.putLong("last_rating_prompt_time", timestamp)
-                editor.putInt("rating_prompt_count", prefs.getInt("rating_prompt_count", 0) + 1)
+        prefs.edit {
+            putLong("last_any_prompt_timestamp", timestamp)
+            when (type) {
+                PromptType.RATE_APP -> {
+                    putLong("last_rating_prompt_time", timestamp)
+                    putInt("rating_prompt_count", prefs.getInt("rating_prompt_count", 0) + 1)
+                }
+                PromptType.SHARE_APP -> {
+                    putLong("last_share_prompt_time", timestamp)
+                    putInt("share_prompt_count", prefs.getInt("share_prompt_count", 0) + 1)
+                }
+                PromptType.FLEXIBLE_UPDATE, PromptType.CRITICAL_UPDATE -> {
+                    putLong("last_update_prompt_time", timestamp)
+                }
+                PromptType.NONE -> Unit
             }
-            PromptType.SHARE_APP -> {
-                editor.putLong("last_share_prompt_time", timestamp)
-                editor.putInt("share_prompt_count", prefs.getInt("share_prompt_count", 0) + 1)
-            }
-            PromptType.FLEXIBLE_UPDATE, PromptType.CRITICAL_UPDATE -> {
-                editor.putLong("last_update_prompt_time", timestamp)
-            }
-            PromptType.NONE -> Unit
         }
-        editor.apply()
     }
 
-    fun markRatingCompleted() = prefs.edit().putBoolean("is_rated", true).apply()
-    fun markShareCompleted() = prefs.edit().putBoolean("is_shared", true).apply()
+    fun markRatingCompleted() = prefs.edit { putBoolean("is_rated", true) }
+    fun markShareCompleted() = prefs.edit { putBoolean("is_shared", true) }
 }

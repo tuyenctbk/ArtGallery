@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Ambient Canvas Backlight</string>
     <string name="settings_backlight_desc">Samples dominant artwork pigments and casts a soft room glow</string>
     <string name="settings_glow_intensity">Backlight Glow Intensity</string>
-    <string name="settings_glow_subtle">Subtle (35%)</string>
-    <string name="settings_glow_balanced">Balanced (65%)</string>
-    <string name="settings_glow_vivid">Vivid (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Subtle (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Balanced (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Vivid (100%)</string>
     <string name="settings_soundscapes_title">Ambient Soundscapes</string>
     <string name="settings_daydream_title">Android TV Daydream Integration</string>
     <string name="settings_daydream_desc">To enable ArtGallery TV as your default system screensaver:\nGo to Android TV Settings → Device Preferences → Screen Saver → Select \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Support Ad-Free CC0 Masterpieces</string>
     <string name="patron_close">Close</string>
     <string name="patron_active_badge">Active Museum Patron (%1$s)</string>
-    <string name="patron_thank_you">Thank you for your generous patronage! ArtGallery TV is 100% ad-free thanks to art lovers like you.</string>
+    <string name="patron_thank_you" formatted="false">Thank you for your generous patronage! ArtGallery TV is 100% ad-free thanks to art lovers like you.</string>
     <string name="patron_value_statement">ArtGallery TV brings world-class CC0 public domain masterworks directly to your living room and desk frame without advertisements, data tracking, or algorithmic noise. Your voluntary contribution via Google Play Billing funds continuous collection updates and 4K optimization.</string>
     <string name="patron_google_play_tiers">Google Play In-App Tiers (One-Time)</string>
     <string name="patron_btn_become">Become a Patron with Google Play (%1$s)</string>
@@ -143,7 +143,7 @@
     <string name="milestone_banner_dismiss">Dismiss</string>
     <string name="settings_patron_title">SUPPORT ARTGALLERY TV</string>
     <string name="settings_patron_active_title">ACTIVE MUSEUM PATRON</string>
-    <string name="settings_patron_active_desc">Thank you for being a generous supporter! Your patronage ensures ArtGallery TV stays 100% ad-free, offline-ready, and freely accessible.</string>
+    <string name="settings_patron_active_desc" formatted="false">Thank you for being a generous supporter! Your patronage ensures ArtGallery TV stays 100% ad-free, offline-ready, and freely accessible.</string>
     <string name="settings_patron_normal_desc">ArtGallery TV is an ad-free, privacy-first open museum kiosk. If you enjoy having masterworks on your wall and desk, consider becoming a patron.</string>
     <string name="settings_patron_btn_options">Patron Options</string>
     <string name="settings_patron_btn_become">Become a Patron</string>

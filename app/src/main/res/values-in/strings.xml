@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Lampu Latar Kanvas Ambien</string>
     <string name="settings_backlight_desc">Mengambil warna dominan karya untuk memancarkan kilau lembut</string>
     <string name="settings_glow_intensity">Intensitas Kilau Cahaya</string>
-    <string name="settings_glow_subtle">Lembut (35%)</string>
-    <string name="settings_glow_balanced">Seimbang (65%)</string>
-    <string name="settings_glow_vivid">Terang (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Lembut (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Seimbang (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Terang (100%)</string>
     <string name="settings_soundscapes_title">Lanskap Suara Ambien</string>
     <string name="settings_daydream_title">Integrasi Penghemat Layar Android TV</string>
     <string name="settings_daydream_desc">Untuk mengaktifkan ArtGallery TV sebagai penghemat layar default:\nBuka Pengaturan Android TV → Preferensi Perangkat → Penghemat Layar → Pilih \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Dukung Masterkarya CC0 Tanpa Iklan</string>
     <string name="patron_close">Tutup</string>
     <string name="patron_active_badge">Patron Aktif Museum (%1$s)</string>
-    <string name="patron_thank_you">Terima kasih atas dukungan tulus Anda! ArtGallery TV 100% bebas iklan berkat pecinta seni seperti Anda.</string>
+    <string name="patron_thank_you" formatted="false">Terima kasih atas dukungan tulus Anda! ArtGallery TV 100% bebas iklan berkat pecinta seni seperti Anda.</string>
     <string name="patron_value_statement">ArtGallery TV menghadirkan mahakarya seni kelas dunia langsung ke ruang santai Anda tanpa iklan atau pelacakan data.</string>
     <string name="patron_google_play_tiers">Tingkat Google Play (Sekali Bayar)</string>
     <string name="patron_btn_become">Dukung via Google Play (%1$s)</string>

@@ -1,6 +1,7 @@
 package com.example.data
 
 import android.content.Context
+import androidx.core.content.edit
 import com.example.R
 import com.example.data.db.ArtGalleryDatabase
 import com.example.data.db.CachedArtworkEntity
@@ -30,7 +31,7 @@ class MetMuseumRepository(private val context: Context) {
 
     companion object {
         private const val MET_API_BASE = "https://collectionapi.metmuseum.org/public/collection/v1"
-        const val USER_AGENT = "ArtGalleryTV/1.4 (Android; Metropolitan Museum Open Access Client)"
+        const val USER_AGENT = "ArtGalleryTV/1.5 (Android; Metropolitan Museum Open Access Client)"
     }
 
     private val db = ArtGalleryDatabase.getInstance(context)
@@ -53,22 +54,22 @@ class MetMuseumRepository(private val context: Context) {
     fun setPatronStatus(isPatron: Boolean, tier: String) {
         _isPatron.value = isPatron
         _patronTier.value = tier
-        prefs.edit()
-            .putBoolean("is_patron", isPatron)
-            .putString("patron_tier", tier)
-            .putBoolean("dismissed_milestone", true)
-            .apply()
+        prefs.edit {
+            putBoolean("is_patron", isPatron)
+            putString("patron_tier", tier)
+            putBoolean("dismissed_milestone", true)
+        }
     }
 
     fun incrementSlideCount() {
         val count = _slideCount.value + 1
         _slideCount.value = count
-        prefs.edit().putInt("slide_count", count).apply()
+        prefs.edit { putInt("slide_count", count) }
     }
 
     fun dismissMilestone() {
         _hasDismissedMilestone.value = true
-        prefs.edit().putBoolean("dismissed_milestone", true).apply()
+        prefs.edit { putBoolean("dismissed_milestone", true) }
     }
 
     fun loadSlideshowConfig(): SlideshowConfig {
@@ -97,23 +98,23 @@ class MetMuseumRepository(private val context: Context) {
     }
 
     fun saveSlideshowConfig(config: SlideshowConfig) {
-        configPrefs.edit()
-            .putInt("interval_seconds", config.intervalSeconds)
-            .putBoolean("auto_hide_placard", config.autoHidePlacard)
-            .putInt("placard_timeout_seconds", config.placardTimeoutSeconds)
-            .putBoolean("show_clock", config.showClock)
-            .putString("soundscape", config.soundscape.name)
-            .putString("department_filter", config.departmentFilter)
-            .putString("active_category_id", config.activeCategory?.id ?: "all")
-            .putBoolean("ken_burns_effect", config.kenBurnsEffect)
-            .putBoolean("desk_stand_mode", config.deskStandMode)
-            .putBoolean("show_museum_logo", config.showMuseumLogo)
-            .putBoolean("ambient_backlight", config.ambientBacklight)
-            .putFloat("ambient_glow_intensity", config.ambientGlowIntensity)
-            .putBoolean("museum_frame_matte", config.museumFrameMatte)
-            .putBoolean("shake_to_next", config.shakeToNext)
-            .putFloat("shake_threshold_g", config.shakeThresholdG)
-            .apply()
+        configPrefs.edit {
+            putInt("interval_seconds", config.intervalSeconds)
+            putBoolean("auto_hide_placard", config.autoHidePlacard)
+            putInt("placard_timeout_seconds", config.placardTimeoutSeconds)
+            putBoolean("show_clock", config.showClock)
+            putString("soundscape", config.soundscape.name)
+            putString("department_filter", config.departmentFilter)
+            putString("active_category_id", config.activeCategory?.id ?: "all")
+            putBoolean("ken_burns_effect", config.kenBurnsEffect)
+            putBoolean("desk_stand_mode", config.deskStandMode)
+            putBoolean("show_museum_logo", config.showMuseumLogo)
+            putBoolean("ambient_backlight", config.ambientBacklight)
+            putFloat("ambient_glow_intensity", config.ambientGlowIntensity)
+            putBoolean("museum_frame_matte", config.museumFrameMatte)
+            putBoolean("shake_to_next", config.shakeToNext)
+            putFloat("shake_threshold_g", config.shakeThresholdG)
+        }
     }
 
     fun loadSavedCategoryId(): String {

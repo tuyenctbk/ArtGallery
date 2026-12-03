@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Iluminação ambiente da tela</string>
     <string name="settings_backlight_desc">Emite um brilho suave inspirado nas cores da obra</string>
     <string name="settings_glow_intensity">Intensidade do brilho</string>
-    <string name="settings_glow_subtle">Sutil (35%)</string>
-    <string name="settings_glow_balanced">Equilibrado (65%)</string>
-    <string name="settings_glow_vivid">Vívido (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Sutil (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Equilibrado (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Vívido (100%)</string>
     <string name="settings_soundscapes_title">Paisagens sonoras ambientes</string>
     <string name="settings_daydream_title">Protetor de tela Android TV Daydream</string>
     <string name="settings_daydream_desc">Para definir ArtGallery TV como protetor de tela padrão:\nVá para Configurações do Android TV → Preferências do dispositivo → Protetor de tela → Selecione \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Apoie obras-primas CC0 sem anúncios</string>
     <string name="patron_close">Fechar</string>
     <string name="patron_active_badge">Mecenas ativo do museu (%1$s)</string>
-    <string name="patron_thank_you">Obrigado pelo seu generoso apoio! O ArtGallery TV permanece 100% livre de anúncios graças a entusiastas da arte como você.</string>
+    <string name="patron_thank_you" formatted="false">Obrigado pelo seu generoso apoio! O ArtGallery TV permanece 100% livre de anúncios graças a entusiastas da arte como você.</string>
     <string name="patron_value_statement">O ArtGallery TV traz obras-primas mundiais de domínio público direto para sua casa, sem anúncios, rastreamento ou ruído algorítmico.</string>
     <string name="patron_google_play_tiers">Níveis do Google Play (Pagamento único)</string>
     <string name="patron_btn_become">Tornar-se mecenas no Google Play (%1$s)</string>

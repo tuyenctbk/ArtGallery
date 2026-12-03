@@ -68,9 +68,9 @@ data class FavoriteArtworkEntity(
     }
 }
 
-@Entity(tableName = "cached_artworks")
+@Entity(tableName = "cached_artworks", primaryKeys = ["id", "categoryId"])
 data class CachedArtworkEntity(
-    @PrimaryKey val id: Int,
+    val id: Int,
     val categoryId: String,
     val title: String,
     val artistDisplayName: String,

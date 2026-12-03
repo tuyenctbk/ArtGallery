@@ -13,8 +13,8 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 enum class SensitivityTier(
-    @StringRes val labelRes: Int,
-    @StringRes val descriptionRes: Int
+    @param:StringRes val labelRes: Int,
+    @param:StringRes val descriptionRes: Int
 ) {
     HIGH(R.string.shake_tier_high, R.string.shake_tier_high_desc),
     STANDARD(R.string.shake_tier_standard, R.string.shake_tier_standard_desc),

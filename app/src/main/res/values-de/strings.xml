@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Ambientes Leinwandlicht</string>
     <string name="settings_backlight_desc">Erzeugt einen sanften Schein aus den Hauptfarben des Werks</string>
     <string name="settings_glow_intensity">Helligkeit des Lichtscheins</string>
-    <string name="settings_glow_subtle">Dezent (35%)</string>
-    <string name="settings_glow_balanced">Ausgewogen (65%)</string>
-    <string name="settings_glow_vivid">Lebendig (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Dezent (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Ausgewogen (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Lebendig (100%)</string>
     <string name="settings_soundscapes_title">Ambiente-Klangwelten</string>
     <string name="settings_daydream_title">Android TV Daydream Bildschirmschoner</string>
     <string name="settings_daydream_desc">Um ArtGallery TV als Standard-Bildschirmschoner festzulegen:\nGehen Sie zu Android TV Einstellungen → Geräteeinstellungen → Bildschirmschoner → Wählen Sie \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Werbefreie CC0-Meisterwerke unterstützen</string>
     <string name="patron_close">Schließen</string>
     <string name="patron_active_badge">Aktiver Museumsmäzen (%1$s)</string>
-    <string name="patron_thank_you">Vielen Dank für Ihre großzügige Unterstützung! ArtGallery TV bleibt dank Kunstliebhabern wie Ihnen zu 100% werbefrei.</string>
+    <string name="patron_thank_you" formatted="false">Vielen Dank für Ihre großzügige Unterstützung! ArtGallery TV bleibt dank Kunstliebhabern wie Ihnen zu 100% werbefrei.</string>
     <string name="patron_value_statement">ArtGallery TV bringt gemeinfreie Meisterwerke ohne Werbung, Tracking oder störende Algorithmen direkt in Ihr Wohnzimmer.</string>
     <string name="patron_google_play_tiers">Google Play Stufen (Einmalzahlung)</string>
     <string name="patron_btn_become">Mäzen werden über Google Play (%1$s)</string>

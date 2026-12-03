@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Đèn nền canvas môi trường</string>
     <string name="settings_backlight_desc">Trích xuất màu sắc chủ đạo của bức tranh để tỏa ánh sáng dịu nhẹ</string>
     <string name="settings_glow_intensity">Cường độ ánh sáng đèn nền</string>
-    <string name="settings_glow_subtle">Dịu nhẹ (35%)</string>
-    <string name="settings_glow_balanced">Cân bằng (65%)</string>
-    <string name="settings_glow_vivid">Rực rỡ (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Dịu nhẹ (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Cân bằng (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Rực rỡ (100%)</string>
     <string name="settings_soundscapes_title">Âm thanh môi trường</string>
     <string name="settings_daydream_title">Tích hợp bảo vệ màn hình Android TV Daydream</string>
     <string name="settings_daydream_desc">Để đặt ArtGallery TV làm trình bảo vệ màn hình mặc định:\nVào Cài đặt Android TV → Tùy chọn thiết bị → Trình bảo vệ màn hình → Chọn \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Ủng hộ kiệt tác CC0 hoàn toàn không quảng cáo</string>
     <string name="patron_close">Đóng</string>
     <string name="patron_active_badge">Nhà bảo trợ nghệ thuật (%1$s)</string>
-    <string name="patron_thank_you">Xin chân thành cảm ơn sự ủng hộ hào phóng của bạn! ArtGallery TV giữ được 100% không quảng cáo nhờ những người yêu nghệ thuật như bạn.</string>
+    <string name="patron_thank_you" formatted="false">Xin chân thành cảm ơn sự ủng hộ hào phóng của bạn! ArtGallery TV giữ được 100% không quảng cáo nhờ những người yêu nghệ thuật như bạn.</string>
     <string name="patron_value_statement">ArtGallery TV mang các kiệt tác nghệ thuật thế giới đến phòng khách và bàn làm việc của bạn mà không có quảng cáo hay theo dõi dữ liệu.</string>
     <string name="patron_google_play_tiers">Gói ủng hộ qua Google Play (Một lần)</string>
     <string name="patron_btn_become">Ủng hộ qua Google Play (%1$s)</string>

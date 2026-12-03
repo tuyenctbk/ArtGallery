@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">Retroiluminación ambiental</string>
     <string name="settings_backlight_desc">Muestra el resplandor de los pigmentos dominantes</string>
     <string name="settings_glow_intensity">Intensidad del resplandor</string>
-    <string name="settings_glow_subtle">Sutil (35%)</string>
-    <string name="settings_glow_balanced">Equilibrado (65%)</string>
-    <string name="settings_glow_vivid">Vívido (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">Sutil (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">Equilibrado (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">Vívido (100%)</string>
     <string name="settings_soundscapes_title">Paisajes sonoros ambientales</string>
     <string name="settings_daydream_title">Salvapantallas Android TV Daydream</string>
     <string name="settings_daydream_desc">Para activar ArtGallery TV como salvapantallas predeterminado:\nVaya a Ajustes de Android TV → Preferencias del dispositivo → Salvapantallas → Seleccione \'ArtGallery TV\'.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">Apoye obras maestras CC0 sin anuncios</string>
     <string name="patron_close">Cerrar</string>
     <string name="patron_active_badge">Mecenas activo del museo (%1$s)</string>
-    <string name="patron_thank_you">¡Gracias por su generoso patrocinio! ArtGallery TV es 100% libre de anuncios gracias a amantes del arte como usted.</string>
+    <string name="patron_thank_you" formatted="false">¡Gracias por su generoso patrocinio! ArtGallery TV es 100% libre de anuncios gracias a amantes del arte como usted.</string>
     <string name="patron_value_statement">ArtGallery TV lleva obras maestras CC0 de dominio público directamente a su salón y escritorio sin anuncios, seguimiento ni ruido de algoritmos.</string>
     <string name="patron_google_play_tiers">Niveles de Google Play (Pago único)</string>
     <string name="patron_btn_become">Ser mecenas con Google Play (%1$s)</string>
@@ -143,7 +143,7 @@
     <string name="milestone_banner_dismiss">Descartar</string>
     <string name="settings_patron_title">APOYAR ARTGALLERY TV</string>
     <string name="settings_patron_active_title">MECENAS ACTIVO DEL MUSEO</string>
-    <string name="settings_patron_active_desc">¡Gracias por ser un mecenas generoso! Su contribución asegura que ArtGallery TV se mantenga 100% libre de anuncios y accesible.</string>
+    <string name="settings_patron_active_desc" formatted="false">¡Gracias por ser un mecenas generoso! Su contribución asegura que ArtGallery TV se mantenga 100% libre de anuncios y accesible.</string>
     <string name="settings_patron_normal_desc">ArtGallery TV es un marco de museo abierto, privado y sin anuncios. Si disfruta de las obras maestras, considere convertirse en mecenas.</string>
     <string name="settings_patron_btn_options">Opciones de mecenas</string>
     <string name="settings_patron_btn_become">Hacerse mecenas</string>

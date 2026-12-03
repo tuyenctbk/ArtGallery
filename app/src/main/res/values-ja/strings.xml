@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">アンビエントキャンバス間接光</string>
     <string name="settings_backlight_desc">作品の主要色彩をサンプリングし、部屋に柔らかな光を投影</string>
     <string name="settings_glow_intensity">バックライトの光度</string>
-    <string name="settings_glow_subtle">ひかえめ (35%)</string>
-    <string name="settings_glow_balanced">標準 (65%)</string>
-    <string name="settings_glow_vivid">あざやか (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">ひかえめ (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">標準 (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">あざやか (100%)</string>
     <string name="settings_soundscapes_title">環境サウンドスケープ</string>
     <string name="settings_daydream_title">Android TV デイドリーム連携</string>
     <string name="settings_daydream_desc">ArtGallery TVをシステムの標準スクリーンセーバーにするには：\nAndroid TV 設定 → デバイス設定 → スクリーンセーバー → \'ArtGallery TV\'を選択してください。</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">広告のないCC0名画ギャラリーを支援</string>
     <string name="patron_close">閉じる</string>
     <string name="patron_active_badge">認定美術館パトロン（%1$s）</string>
-    <string name="patron_thank_you">温かいご支援を誠にありがとうございます！ArtGallery TVは芸術愛好家の皆様のおかげで100%広告なしで運営されています。</string>
+    <string name="patron_thank_you" formatted="false">温かいご支援を誠にありがとうございます！ArtGallery TVは芸術愛好家の皆様のおかげで100%広告なしで運営されています。</string>
     <string name="patron_value_statement">ArtGallery TVは、世界水準のCC0パブリックドメイン名画を、広告やデータ追跡なしにリビングやデスクへお届けします。</string>
     <string name="patron_google_play_tiers">Google Play In-App支援（1回払い）</string>
     <string name="patron_btn_become">Google Playでパトロンになる（%1$s）</string>

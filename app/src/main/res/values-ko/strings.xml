@@ -121,9 +121,9 @@
     <string name="settings_backlight_title">캔버스 앰비언트 백라이트</string>
     <string name="settings_backlight_desc">명화의 주조색을 추출하여 방안에 은은한 빛을 투사</string>
     <string name="settings_glow_intensity">조명 밝기 세기</string>
-    <string name="settings_glow_subtle">은은하게 (35%)</string>
-    <string name="settings_glow_balanced">적당하게 (65%)</string>
-    <string name="settings_glow_vivid">선명하게 (100%)</string>
+    <string name="settings_glow_subtle" formatted="false">은은하게 (35%)</string>
+    <string name="settings_glow_balanced" formatted="false">적당하게 (65%)</string>
+    <string name="settings_glow_vivid" formatted="false">선명하게 (100%)</string>
     <string name="settings_soundscapes_title">앰비언트 사운드스케이프</string>
     <string name="settings_daydream_title">Android TV 데이드림 연동</string>
     <string name="settings_daydream_desc">ArtGallery TV를 기본 화면 보호기로 설정하려면:\nAndroid TV 설정 → 기기 환경설정 → 화면 보호기 → \'ArtGallery TV\'를 선택하세요.</string>
@@ -131,7 +131,7 @@
     <string name="patron_header_subtitle">광고 없는 순수 CC0 명작 감상을 후원하세요</string>
     <string name="patron_close">닫기</string>
     <string name="patron_active_badge">공식 미술관 후원자 (%1$s)</string>
-    <string name="patron_thank_you">따뜻한 후원에 깊이 감사드립니다! 여러분의 관심 덕분에 ArtGallery TV가 100% 무광고로 유지됩니다.</string>
+    <string name="patron_thank_you" formatted="false">따뜻한 후원에 깊이 감사드립니다! 여러분의 관심 덕분에 ArtGallery TV가 100% 무광고로 유지됩니다.</string>
     <string name="patron_value_statement">ArtGallery TV는 광고, 데이터 추적, 알고리즘 피로 없이 전 세계 명화를 거실과 책상으로 전달합니다.</string>
     <string name="patron_google_play_tiers">Google Play 인앱 후원 (단발성)</string>
     <string name="patron_btn_become">Google Play로 후원하기 (%1$s)</string>
