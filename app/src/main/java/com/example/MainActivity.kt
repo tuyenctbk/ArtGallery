@@ -1,5 +1,10 @@
 package com.example
 
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorManager
@@ -26,6 +31,14 @@ import com.example.ui.theme.ArtGalleryTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private val viewModel: ArtGalleryViewModel by viewModels()
     private var sensorManager: SensorManager? = null
@@ -38,6 +51,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
@@ -59,21 +76,27 @@ class MainActivity : ComponentActivity() {
         insetsController.hide(WindowInsetsCompat.Type.systemBars())
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             ArtGalleryTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     ArtGalleryApp(viewModel = viewModel)
                 }
+            }
+        
             }
         }
     }
 
     override fun onStart() {
         super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
         viewModel.resumeAudioForLifecycle()
     }
 
     override fun onResume() {
         super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
         accelerometer?.let { sensor ->
             sensorManager?.registerListener(shakeDetector, sensor, SensorManager.SENSOR_DELAY_UI)
         }
@@ -85,6 +108,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
         super.onStop()
         viewModel.pauseAudioForLifecycle()
     }
@@ -169,5 +193,10 @@ class MainActivity : ComponentActivity() {
             }
             else -> super.onKeyDown(keyCode, event)
         }
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
